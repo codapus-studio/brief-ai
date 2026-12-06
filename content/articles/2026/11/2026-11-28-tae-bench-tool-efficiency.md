@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: A
 topic: AI
 summary: "Yu Liu and co-authors evaluate final answers and the intermediate evidence gathered to reach them. In TAE-Bench, several valid tool sequences can satisfy the same evidence check, so a system does not have to mimic one ideal trace to get credit. For platform engineers, that is a useful way to spot redundant work without turning the test into a scripted workflow. The comparison uses a shared harness and task environment; it does not tell you how the same models will behave under your production tools or budgets."
+seoDescription: "Yu Liu and co-authors evaluate final answers and the intermediate evidence gathered to reach them."
 evidence: "Archive reading · Research preprint; shared harness with 191 benchmark tasks."
 source:
   title: "TAE-Bench: Beyond Task Success"

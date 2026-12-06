@@ -11,7 +11,7 @@ const monthLabel = (month:string) => new Intl.DateTimeFormat('en-IE', {
 }).format(new Date(month+'-01T12:00:00Z'));
 const types = ['News','Engineering','Research'].filter(type=>stories.some(({data})=>classify(data.evidence)===type));
 ---
-<Paper title="All posts" description={'Search and browse the complete '+blog.name+' archive of engineering coverage.'}>
+<Paper title="AI infrastructure and agent engineering archive" description="Browse AI infrastructure, agent runtimes, inference and evaluation posts curated from engineering teams and researchers.">
   <h1 class="sr-only">All posts</h1>
 
   <form id="archive-search" class="index-controls" role="search" hidden>

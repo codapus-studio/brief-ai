@@ -4,6 +4,7 @@ date: "2026-12-05"
 importance: B
 topic: AI
 summary: "Radar’s Kubernetes walkthrough shows two ready worker Pods and unused actor slots, yet no worker with enough spare resources to place another agent. It also shows how an actor killed at its memory limit can be traced back to the kagent revision that started it. That is a useful distinction for platform teams: Pod readiness, schedulable capacity and session health are separate signals. The walkthrough uses a vendor demo cluster, so it illustrates the diagnostic rather than measuring production effectiveness."
+seoDescription: "Radar’s Kubernetes demo shows how workers can be ready but unable to place more agents, and connects a crashed actor to its agent revision."
 evidence: "Engineering reading · 4 December vendor walkthrough on a test cluster; no production benchmark."
 source:
   title: "Roy Libman, Radar: AI agents on Kubernetes"

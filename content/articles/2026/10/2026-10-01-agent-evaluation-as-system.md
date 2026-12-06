@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "Wiedmann and colleagues treat an agent as a combination of a model, instructions, tools and time limits. They vary those pieces on four scientific tasks and show why repeated runs matter. For a platform team, the useful takeaway is to version the entire agent configuration alongside its score. The four-task experiment does not establish a universal number of repetitions."
+seoDescription: "Wiedmann and colleagues treat an agent as a combination of a model, instructions, tools and time limits."
 evidence: "Archive reading · Research preprint; first submitted 1 October and revised in December."
 source:
   title: "Agents Are Systems, Not Models"

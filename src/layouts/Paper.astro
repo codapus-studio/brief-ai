@@ -7,12 +7,18 @@ import '../styles/terminal.css';
 const { title, description = blog.description, post } = Astro.props;
 const pathname = Astro.url.pathname;
 const url = new URL(pathname, Astro.site ?? blog.origin).href;
-const metaDescription = description.length > 170
-  ? description.slice(0, 166).replace(/\s+\S*$/, '') + '…' : description;
+const sentences = Array.from(new Intl.Segmenter('en', {granularity:'sentence'}).segment(description),
+  ({segment}) => segment.trim());
+const opening = sentences[0] ?? '';
+const twoSentences = sentences.slice(0, 2).join(' ');
+const fallback = opening && opening.length <= 165 ? (twoSentences.length <= 165 ? twoSentences : opening)
+  : `${title.replace(/[.!?]$/, '')}. Read the key findings and follow the original source.`;
+const metaDescription = post?.seoDescription ?? fallback;
+const socialImage = new URL(withBase('social-preview.png'), Astro.site ?? blog.origin).href;
 const pageTitle = pathname === withBase() ? blog.name + ' | ' + blog.scope : title + ' | ' + blog.name;
 const publisher = {'@type':'Organization', name:'Codapus Studio',url:'https://codapus.studio/'};
 const structured = post ? {
-  '@context':'https://schema.org','@type':'BlogPosting',headline:title,description,
+  '@context':'https://schema.org','@type':'BlogPosting',headline:title,description:metaDescription,
   datePublished:post.published ?? post.date, mainEntityOfPage:url, url, inLanguage:'en',
   author:publisher,publisher, citation:[post.source.url], articleSection:post.topic,
 } : {'@context':'https://schema.org','@type':'Blog',name:blog.name,description:blog.description,url, publisher,inLanguage:'en'};
@@ -31,8 +37,15 @@ const structured = post ? {
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={metaDescription} />
   <meta property="og:url" content={url} />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={blog.name + " by Codapus Studio"} />
   <meta property="og:site_name" content={blog.name} />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={socialImage} />
+  <meta name="twitter:image:alt" content={blog.name + " by Codapus Studio"} />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={metaDescription} />
   <link rel="alternate" type="application/rss+xml" title={blog.name + ' RSS'} href={withBase('rss.xml')} />

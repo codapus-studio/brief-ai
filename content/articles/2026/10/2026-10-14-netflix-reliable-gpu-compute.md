@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "Netflix describes why simple health checks miss problems in GPU fleets supporting large training jobs and live inference. A distributed job can slow or stop when one rank, accelerator or high-speed connection fails. Its platform combines health signals, machine remediation and workload recovery rather than relying on an engineer to intervene. The account is Netflix-specific, but the distinction between replacing a machine and recovering a job applies to smaller fleets too."
+seoDescription: "Netflix describes why simple health checks miss problems in GPU fleets supporting large training jobs and live inference."
 evidence: "Archive reading · Netflix production engineering case study."
 source:
   title: "Netflix TechBlog: Reliable GPU compute for large training and inference jobs"

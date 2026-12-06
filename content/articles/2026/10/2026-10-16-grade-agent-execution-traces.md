@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: A
 topic: AI
 summary: "When Google Cloud evaluated a developer plugin, a grader reading only final replies marked three cases as failures. Casey West reports that the tool logs showed the required actions had actually happened. That matters if your release gate needs to prove that an agent ran a check, scoped a query or waited for an asynchronous result. This is a small internal case study, not a general error-rate estimate. Its value is the distinction between judging the execution and judging how the answer explains it."
+seoDescription: "When Google Cloud evaluated a developer plugin, a grader reading only final replies marked three cases as failures."
 evidence: "Archive reading · Engineering case study; the initial suite had eleven prompts."
 source:
   title: "Google Cloud: Four evaluation engineering lessons"

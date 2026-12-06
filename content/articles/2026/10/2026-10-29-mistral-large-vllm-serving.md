@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "The vLLM team and Mistral explain why shipping support meant changing the serving stack, not just loading model weights. The write-up covers parallel processing for long inputs, a built-in draft decoder and splitting prompt processing from token generation. It is most useful as a concrete map of the choices behind a large-model rollout. Reported speedups are tied to the authors’ settings and are not a capacity plan."
+seoDescription: "The vLLM team and Mistral explain why shipping support meant changing the serving stack, not just loading model weights."
 evidence: "Archive reading · Implementation write-up by Mistral and the vLLM team."
 source:
   title: "vLLM: Day 0 support for Mistral Large 4"

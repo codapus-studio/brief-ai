@@ -4,6 +4,7 @@ date: "2026-12-05"
 importance: B
 topic: AI
 summary: "PhiLiveBench evaluates agents on Earth-observation tasks spanning live, snapshot-dependent and fixed sources. It scores the workflow separately from the answer, using different checks for numeric results, open responses and generated artefacts. Following the expected tool sequence did not necessarily mean producing a better answer. The transferable lesson is to test workflow invariants and outcome quality separately; the domain scores and model ranking should not be assumed to carry over to platform operations."
+seoDescription: "PhiLiveBench separately scores an agent’s tool use and its scientific output across live, snapshot-dependent and fixed data sources."
 evidence: "Research preprint · Submitted 2 December; Earth-observation benchmark with 261 human-validated tasks."
 source:
   title: "D’Ercole et al.: PhiLiveBench"

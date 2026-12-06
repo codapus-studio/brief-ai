@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "A multimodal request has work to do before it reaches the language model. The vLLM team describes splitting media encoding, prompt processing and response generation, including a downstream path that uses remote embeddings and layout metadata instead of preprocessing the media again. Separate pools can help when image or video demand moves independently, but introduce network, routing and cache dependencies that a single-process service does not have."
+seoDescription: "A multimodal request has work to do before it reaches the language model."
 evidence: "Archive reading · vLLM community implementation write-up."
 source:
   title: "vLLM Blog: Encoder Disaggregation in vLLM"

@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "NVIDIA Snapshot captures initialized CPU and GPU memory for supported Kubernetes workloads so a replica can restore state rather than repeat every startup step. The interesting platform distinction is between image distribution and usable accelerator capacity: a container can start long before the model is ready for its first request. The vendor’s reported timings are tied to the demonstrated environment and should not be used as a general startup SLO."
+seoDescription: "NVIDIA Snapshot restores initialised CPU and GPU memory for supported Kubernetes workloads, avoiding parts of a cold start."
 evidence: "Archive reading · Vendor engineering report and demonstration."
 source:
   title: "NVIDIA Technical Blog: Start and Restore GPU Workloads in Seconds with NVIDIA Snapshot"

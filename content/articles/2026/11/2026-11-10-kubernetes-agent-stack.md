@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "Google Cloud’s Kubernetes walkthrough connects three parts that are often designed independently: adapting models, serving them, and running agents that call them. Its value is the architecture rather than any one product announcement. A platform team can use the examples to decide which pieces should scale or fail independently. The reference does not establish that one stack suits every cluster."
+seoDescription: "Google Cloud shows how to organise model adaptation, inference serving and agent execution on Kubernetes."
 evidence: "Archive reading · Vendor architecture walkthrough with sample manifests."
 source:
   title: "Google Cloud: The open AI-native stack on Kubernetes"

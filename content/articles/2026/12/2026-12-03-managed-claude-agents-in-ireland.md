@@ -4,6 +4,7 @@ date: "2026-12-03"
 importance: A
 topic: AI
 summary: "AWS is previewing a managed Claude agent loop in its Ireland region. It handles the conversation and tool-calling loop for long-running work, with AWS IAM controlling access to agents and sessions. Platform teams still decide where tools execute: on AgentCore Runtime or their own runner. MCP integrations must go through AgentCore Gateways in this preview. That makes the service worth evaluating for teams already on AWS, but it does not remove the need to verify tool permissions, network reach, and what the audit trail actually captures."
+seoDescription: "AWS is previewing a managed Claude agent loop in its Ireland region."
 evidence: "Vendor release · Public preview · Announced 1 December"
 source:
   title: "AWS announcement"

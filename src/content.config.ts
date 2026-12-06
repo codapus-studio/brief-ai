@@ -20,6 +20,7 @@ const articles = defineCollection({
     published: date.optional(),
     importance: z.enum(['A', 'B', 'C']),
     summary: z.string().min(1),
+    seoDescription: z.string().trim().min(30).max(170).optional(),
     topic: z.literal('AI'),
     evidence: z.string().min(1),
     source: link,

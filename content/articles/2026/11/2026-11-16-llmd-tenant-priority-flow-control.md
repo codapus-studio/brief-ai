@@ -5,6 +5,7 @@ published: "2026-12-03"
 importance: B
 topic: AI
 summary: "The llm-d team describes how a shared inference pool can treat tenant and priority as scheduling inputs rather than dispatching everything immediately in arrival order. Decoupling admission from worker placement gives the control plane a chance to queue or defer work before it competes on an accelerator. The design does not imply perfect isolation: when two traffic classes share scarce capacity, a platform team still needs explicit overload behaviour and meaningful service targets."
+seoDescription: "Learn how llm-d schedules shared model inference by tenant and priority instead of relying on request arrival order."
 evidence: "Archive reading · llm-d project architecture guidance."
 source:
   title: "llm-d: Multi-Tenant and Multi-Priority Model Serving"
