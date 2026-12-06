@@ -1,4 +1,5 @@
 ---
+import CookieConsent from '../components/CookieConsent.astro';
 import { withBase } from '../lib/editorial';
 import { blog } from '../lib/blog';
 import '../styles/paper.css';
@@ -53,9 +54,10 @@ const structured = post ? {
   <main class="frame" id="main"><slot /></main>
   <footer class="frame">
     <a href={withBase()}>{blog.name}</a>
-    <div><a href={withBase('rss.xml')}>RSS</a><a href={withBase('sitemap.xml')}>Sitemap</a><a href={withBase('llms.txt')}>Plain-text index</a></div>
+    <div><a href={withBase('rss.xml')}>RSS</a><a href={withBase('sitemap.xml')}>Sitemap</a><a href={withBase('llms.txt')}>Plain-text index</a><button type="button" id="analytics-settings" aria-controls="analytics-choice" aria-expanded="false" hidden>Cookie settings</button></div>
     <span>Codapus Studio</span>
   </footer>
+  <CookieConsent measurementId="G-WX0SEBZE21" hostname="ai.codapus.studio" />
 </body>
 </html>
 

@@ -1,0 +1,137 @@
+---
+const { measurementId, hostname } = Astro.props;
+---
+<aside id="analytics-choice" class="analytics-choice" hidden aria-labelledby="analytics-title" data-measurement-id={measurementId} data-hostname={hostname}>
+  <p class="eyebrow">Privacy / Analytics</p>
+  <h2 id="analytics-title" tabindex="-1">Optional analytics cookies</h2>
+  <p>With your permission, Codapus Studio uses Google Analytics to see which posts people read and how they find this site. The site works the same if you decline.</p>
+  <details>
+    <summary>What’s shared?</summary>
+    <p>Google receives usage information, such as pages viewed, how you arrived and browser information. Analytics is not used here for personalised ads. Your choice is remembered on this site for up to 180 days. You can change it at any time in Cookie settings. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a>.</p>
+  </details>
+  <div class="choices">
+    <button type="button" data-choice="reject">Reject analytics</button>
+    <button type="button" data-choice="accept">Accept analytics</button>
+  </div>
+</aside>
+<script is:inline>
+(() => {
+  const panel = document.querySelector('#analytics-choice');
+  const settings = document.querySelector('#analytics-settings');
+  if (!panel || !settings) return;
+  const { measurementId: id, hostname } = panel.dataset;
+  if (location.protocol !== 'https:' || location.hostname !== hostname || !/^G-[A-Z0-9]+$/.test(id)) return;
+  const name = 'brief_analytics_choice';
+  const keep = 180 * 24 * 60 * 60;
+  const read = () => document.cookie.split(';').map(x => x.trim()).find(x => x.startsWith(name + '='))?.split('=')[1];
+  let choice = read();
+  let active = false;
+  const start = () => {
+    if (active) return;
+    active = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: 'none',
+      cookie_expires: keep,
+      page_location: location.origin + location.pathname
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.append(tag);
+  };
+  const display = (visible) => {
+    panel.hidden = !visible;
+    settings.setAttribute('aria-expanded', String(visible));
+  };
+  settings.hidden = false;
+  settings.addEventListener('click', () => {
+    display(panel.hidden);
+    if (!panel.hidden) panel.querySelector('h2').focus();
+  });
+  panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && (choice === 'reject' || choice === 'accept')) {
+      display(false);
+      settings.focus();
+    }
+  });
+  panel.addEventListener('click', (event) => {
+    const next = event.target.closest('button[data-choice]')?.dataset.choice;
+    if (next !== 'accept' && next !== 'reject') return;
+    choice = next;
+    document.cookie = name + '=' + choice + '; Max-Age=' + keep + '; Path=/; Secure; SameSite=Lax';
+    const restoreFocus = panel.contains(document.activeElement);
+    display(false);
+    if (restoreFocus) settings.focus({preventScroll:true});
+    if (next === 'accept') start();
+    else {
+      window['ga-disable-' + id] = true;
+      for (const cookie of ['_ga', '_ga_' + id.slice(2)]) {
+        document.cookie = cookie + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+      }
+      if (active) location.reload();
+    }
+  });
+  display(choice !== 'accept' && choice !== 'reject');
+  if (choice === 'accept') start();
+})();
+</script>
+<style>
+  .analytics-choice {
+    position: fixed;
+    z-index: 20;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    width: min(28rem, calc(100% - 2rem));
+    max-height: 65dvh;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-block-start: 4px solid var(--accent);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: .32rem .32rem 0 color-mix(in srgb, var(--accent), transparent 70%);
+    padding: .9rem 1rem 1rem;
+    font-size: .9rem;
+  }
+  .eyebrow {color: var(--accent); font: 700 .7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em;}
+  .eyebrow::before {content: ""; display: inline-block; width: .45rem; height: .45rem; background: var(--accent); margin-inline-end: .5rem;}
+  h2 {margin: .3rem 0 .45rem; font-size: 1.27rem;}
+  details {color: var(--sub); margin-block: .45rem .7rem;}
+  details p {margin-block-start: .25rem;}
+  summary {cursor: pointer;}
+  .choices {display: flex; flex-wrap: wrap; gap: .45rem;}
+  .choices button {
+    flex: 1 1 8rem;
+    min-height: 2.75rem;
+    padding: .4rem;
+    border: 1px solid var(--accent);
+    background: var(--wash);
+    color: var(--ink);
+    font: 700 .73rem/1.35 var(--mono);
+    cursor: pointer;
+  }
+  .choices button:hover {background: var(--surface); color: var(--accent);}
+  button:focus-visible, summary:focus-visible {outline: 2px solid var(--focus); outline-offset: 3px;}
+  :global(#analytics-settings) {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+  }
+  :global(#analytics-settings:hover) {color: var(--accent);}
+  :global(#analytics-settings:focus-visible) {outline: 2px solid var(--focus); outline-offset: 3px;}
+</style>
