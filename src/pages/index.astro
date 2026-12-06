@@ -7,8 +7,8 @@ import { allArticles, displayDate, withBase } from '../lib/editorial';
 import { classify } from '../lib/classify';
 
 const all = await allArticles();
-const featured = [...new Set([all[0], all.find(s=>classify(s.data.evidence)==='Engineering'), all.find(s=>classify(s.data.evidence)==='Research'), ...all].filter(Boolean))].slice(0,3);
-const latest = all.slice(0,10);
+const featured = all.slice(0, 3);
+const latest = all.slice(featured.length, featured.length + 10);
 const types = ['News','Engineering','Research'].map(name=>({name,count:all.filter(s=>classify(s.data.evidence)===name).length})).filter(x=>x.count);
 ---
 <Paper title={blog.name}>
@@ -40,7 +40,7 @@ const types = ['News','Engineering','Research'].map(name=>({name,count:all.filte
         <a class="read-link" href={href} aria-label={'Read post: '+data.title}>Read post →</a>
        </article>
       </li>)}</ul>
-    </div> : <p>No posts yet.</p>}
+    </div> : <p>{featured.length ? 'No more posts yet.' : 'No posts yet.'}</p>}
   </section>
 </Paper>
 <script>
