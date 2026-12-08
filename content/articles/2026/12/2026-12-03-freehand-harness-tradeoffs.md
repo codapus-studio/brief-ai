@@ -3,6 +3,7 @@ title: "A leaner agent harness wins in some tests, not all"
 date: "2026-12-03"
 published: "2026-12-03"
 importance: A
+editorialType: Research
 topic: AI
 summary: "Microsoft researchers report higher scores and lower average cost for a lightweight harness across the tested frontier-model settings. Their lower-tier models favoured the first-party harnesses instead. That makes the system design question more interesting than the ranking: which workflow rules help a particular model, and which prevent it from adapting? The preprint is evidence for testing harness and model combinations together. It does not show that removing permission boundaries or review makes an agent safer in production."
 seoDescription: "Microsoft researchers report higher scores and lower average cost for a lightweight harness across the tested frontier-model settings."

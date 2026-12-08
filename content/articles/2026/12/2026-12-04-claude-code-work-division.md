@@ -2,6 +2,7 @@
 title: "A coding-agent evaluation should count the human work too"
 date: "2026-12-04"
 importance: B
+editorialType: Research
 topic: AI
 summary: "Anthropic analysed about 400,000 interactive Claude Code sessions to study how users and the agent divide coding work. The report distinguishes decisions about what to build from decisions about how to implement it. That is a useful lens for a platform adoption study: a high rate of apparently successful sessions can coexist with substantial human involvement. The data are observational, drawn from one product, and do not establish causal time savings or apply directly to fully autonomous runs."
 seoDescription: "Anthropic analysed about 400,000 interactive Claude Code sessions to study how users and the agent divide coding work."

@@ -3,6 +3,7 @@ title: "AWS Greenlight separates drafting an agent policy from checking it"
 date: "2026-12-01"
 published: "2026-12-03"
 importance: B
+editorialType: News
 topic: AI
 summary: "AWS introduced Greenlight to draft rules from material like runbooks and check agent behavior against formal representations of those rules. The distinction matters: an automated checker can enforce a rule as written without knowing whether the rule faithfully captures what the organization meant. It’s a useful architecture to study if you build agent platforms, especially where a wrong permission or missing exception can turn a confident verdict into a bad operational decision."
 seoDescription: "AWS introduced Greenlight to draft rules from material like runbooks and check agent behavior against formal representations of those rules."

@@ -2,6 +2,7 @@
 title: "Agent evaluation: check whether evidence is still current"
 date: "2026-12-06"
 importance: B
+editorialType: Research
 topic: AI
 summary: "This preprint asks agents to choose between acting, checking information, asking a question and stopping. A checklist prompt did not improve every model: compared with direct prompting, some small models took more unsafe actions in the simulations. The useful engineering point is to test whether evidence still applies when the action is proposed, not just whether a verification call appeared somewhere in the trace. The environments are simulated and do not establish reliability on real operational workloads."
 seoDescription: "This agent evaluation separates stale evidence from current verification, with mixed results for checklist prompts across models."

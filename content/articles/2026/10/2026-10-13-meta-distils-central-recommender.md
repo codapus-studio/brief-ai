@@ -3,6 +3,7 @@ title: "Meta separates its largest recommendation model from the live serving bu
 date: "2026-10-13"
 published: "2026-12-03"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "Meta describes a shared foundation model for ad ranking across products, then transfers signals from it into smaller downstream systems rather than running that largest model against every live candidate. The takeaway is a deployment pattern, not an ads-specific metric: train with more computational headroom than you can afford at request time, then measure what survives the transfer. Meta’s results reflect its own data, rankers and serving constraints."
 seoDescription: "Meta transfers signals from a shared ad-ranking foundation model to smaller downstream models rather than serving it on every request."

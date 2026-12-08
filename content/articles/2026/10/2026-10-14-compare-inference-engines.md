@@ -3,6 +3,7 @@ title: "Choose an inference runtime using your traffic mix"
 date: "2026-10-14"
 published: "2026-12-03"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "Red Hat’s comparison starts with the useful split between prefill, when a model processes input, and decode, when it generates a response. It connects those phases to how vLLM and SGLang organise cache memory and repeated prefixes. For a platform team, that makes the question less about which server wins overall and more about what the team’s workload repeats, how much it generates and which latency matters."
 seoDescription: "Red Hat’s comparison starts with the useful split between prefill, when a model processes input, and decode, when it generates a response."

@@ -2,6 +2,7 @@
 title: "What a hosted agent evaluation needs besides a model endpoint"
 date: "2026-12-04"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "Hugging Face shows how its team assembled a long-running evaluation from versioned tasks, sandboxed execution, hosted model access and stored session traces. The useful part is the packaging: a repeated trial has a defined environment and leaves an artefact to inspect. The authors exercised one benchmark on their own infrastructure, not an independent portability test. Teams can borrow the evaluation structure without adopting every hosted component."
 seoDescription: "Hugging Face shows how to assemble a repeatable agent evaluation with versioned tasks, isolated execution and saved traces."

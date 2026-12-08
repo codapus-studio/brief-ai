@@ -3,6 +3,7 @@ title: "Separate the agent runtime from the model-serving layer"
 date: "2026-11-10"
 published: "2026-12-03"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "Google Cloud’s Kubernetes walkthrough connects three parts that are often designed independently: adapting models, serving them, and running agents that call them. Its value is the architecture rather than any one product announcement. A platform team can use the examples to decide which pieces should scale or fail independently. The reference does not establish that one stack suits every cluster."
 seoDescription: "Google Cloud shows how to organise model adaptation, inference serving and agent execution on Kubernetes."

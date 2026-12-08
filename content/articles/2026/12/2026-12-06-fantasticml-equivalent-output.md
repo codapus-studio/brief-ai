@@ -2,6 +2,7 @@
 title: "FantasticML asks whether faster ML code still produces equivalent results"
 date: "2026-12-06"
 importance: A
+editorialType: Research
 topic: AI
 summary: "FantasticML brings together 48 expert-reviewed machine-learning research tasks, many with reproduced baselines. Its speed tests compare against a reference implementation on the same kind of accelerator and check that outputs still match within a tolerance. For engineering teams, that is a stronger test than asking whether a patch finishes sooner on an arbitrary run. The tasks are expensive, and the authors note that improvements can reuse known techniques. Passing the benchmark is not proof of a new discovery."
 seoDescription: "FantasticML compares agent changes against strong ML baselines and checks that faster code still produces equivalent outputs."

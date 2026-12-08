@@ -2,6 +2,7 @@
 title: "OpenTelemetry Weaver checks the traces agents actually emit"
 date: "2026-12-07"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "Alibaba Cloud engineers show a workflow in which agents draft instrumentation and run an instrumented example in Kubernetes. OpenTelemetry Weaver then checks the live telemetry against a semantic-convention registry, catching issues such as missing attributes and wrong types. That can catch problems a source diff or a passing unit test would miss. Schema compliance is not proof that the spans show where a real incident started, so the authors keep engineer review."
 seoDescription: "An Alibaba Cloud engineering write-up shows how OpenTelemetry Weaver validates live GenAI traces from a Kubernetes test."

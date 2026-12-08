@@ -15,6 +15,7 @@ Keep one Markdown file per story in `content/articles/YYYY/MM/YYYY-MM-DD-slug.md
 title: "A specific, informative title"
 date: "2026-12-04"
 importance: A
+editorialType: News
 topic: AI
 summary: "A self-contained overview: what changed, why it matters, and the key limit."
 evidence: "Vendor announcement · Preview"
@@ -45,3 +46,5 @@ Write the editorial summary or analysis here in your own words.
 4. Keep daily changes on a branch and open a PR if you want review before publication. PRs test and build without deployment; merging into `main` republishes.
 
 The workflow reads the site's origin and base path from GitHub Pages so project links work under `/repository-name/` and do not assume the website lives at the domain root.
+
+Choose `editorialType` independently of A/B/C importance: **News** for announcements or release coverage, **Engineering** for a practical implementation, case study or guide, and **Research** for a study or paper. The type is required and does not change the URL or publication order.

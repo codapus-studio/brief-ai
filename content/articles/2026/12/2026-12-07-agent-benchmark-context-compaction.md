@@ -2,6 +2,7 @@
 title: "When agent context compaction drops the task the grader still checks"
 date: "2026-12-07"
 importance: B
+editorialType: Research
 topic: AI
 summary: "An audit of Agents’ Last Exam found that the runner could summarize a conversation and lose the original task specification, even though the grader still checked the original deliverables. The authors restored that specification and made other repairs. Qwen3.8-27B improved by 8.4 percentage points to 67.4% on the evaluated Linux tasks. That is the effect of the repair bundle, not a measurement of compaction alone or a general model ranking."
 seoDescription: "An Agents’ Last Exam audit found that context compaction could drop requirements the grader still enforced."

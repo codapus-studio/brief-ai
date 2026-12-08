@@ -3,6 +3,7 @@ title: "Kinference moves tenant controls out of the model server"
 date: "2026-11-04"
 published: "2026-12-03"
 importance: B
+editorialType: News
 topic: AI
 summary: "Kinference is presented as an inference control plane for vLLM and Kubernetes. It combines tenant-facing controls such as token rate limits and usage accounting with inference-aware load balancing and policy. That separation gives platform teams a place to enforce a shared policy without adding the same code to every model service. The launch post describes project capabilities; it is not evidence that the controls match a particular billing or tenancy model."
 seoDescription: "Kinference is presented as an inference control plane for vLLM and Kubernetes."

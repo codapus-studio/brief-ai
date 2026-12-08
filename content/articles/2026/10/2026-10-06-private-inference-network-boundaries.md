@@ -3,6 +3,7 @@ title: "Draw the private network boundary around inference before choosing a bac
 date: "2026-10-06"
 published: "2026-12-03"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "Google Cloud lays out two reference architectures for exposing multiple inference backends behind a stable private entry point, including one for GKE. The useful distinction is between the consumer access boundary and the backend that actually serves the model. That distinction lets a platform team change its model deployment while preserving the address and policy surface clients depend on. Cloud-specific networking components are examples, not mandatory ingredients."
 seoDescription: "Google Cloud lays out two reference architectures for exposing multiple inference backends behind a stable private entry point, including one for GKE."

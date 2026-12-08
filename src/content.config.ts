@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { EDITORIAL_TYPES } from './lib/classify';
 
 const link = z.object({
   title: z.string().min(1),
@@ -18,6 +19,7 @@ const articles = defineCollection({
     title: z.string().min(1),
     date,
     published: date.optional(),
+    editorialType: z.enum(EDITORIAL_TYPES),
     importance: z.enum(['A', 'B', 'C']),
     summary: z.string().min(1),
     seoDescription: z.string().trim().min(30).max(170).optional(),

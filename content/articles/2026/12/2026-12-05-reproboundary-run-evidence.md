@@ -2,6 +2,7 @@
 title: "ReproBoundary checks whether coding agents actually ran the experiment"
 date: "2026-12-05"
 importance: A
+editorialType: Research
 topic: AI
 summary: "ReproBoundary asks coding agents to reproduce AI experiments under fixed resource budgets, then checks required stages in execution traces and recomputes metrics from the submitted outputs. Only 23.9% of 423 runs met the authors’ execution success criteria across nine model-and-agent configurations. For platform teams, the reusable idea is to verify the work and its result separately, instead of treating a convincing report as a successful run. The tasks cover 47 research reproductions, so that rate should not be read as a general coding-agent failure rate."
 seoDescription: "ReproBoundary checks agent traces and independently recomputes results to see whether coding agents reproduced research experiments."

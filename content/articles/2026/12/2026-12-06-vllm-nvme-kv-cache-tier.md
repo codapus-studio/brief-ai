@@ -2,6 +2,7 @@
 title: "vLLM KV cache on NVMe: where SSDs kept pace with DRAM"
 date: "2026-12-06"
 importance: B
+editorialType: Engineering
 topic: AI
 summary: "AMD and Embedded LLM tested a 1.8 TB NVMe KV-cache pool against equal-sized DRAM for vLLM serving Kimi-K3. Throughput stayed within 1% at 48, 70 and 96 concurrent sessions in their replay runs. Most prompt tokens were still served from GPU memory, and the drives took sustained writes. The finding is about this cache tier and workload, not about SSDs becoming interchangeable with DRAM. Measure reuse and drive writes before copying the design."
 seoDescription: "AMD and Embedded LLM measured NVMe KV-cache throughput within 1% of equal-sized DRAM pools in selected vLLM replay tests."

@@ -3,6 +3,7 @@ title: "Ai2 gives deep-research agents a controlled web to learn on"
 date: "2026-12-01"
 published: "2026-12-03"
 importance: A
+editorialType: Research
 topic: AI
 summary: "Ai2 released a four-billion-parameter research agent alongside tooling for creating local search environments, questions, and grading criteria. The interesting part is the environment: developers can choose which documents an agent sees and rerun the same task without the live web changing underneath it. That makes debugging more repeatable, but a good result in a simulated environment does not establish that the agent will handle unfamiliar live sources equally well."
 seoDescription: "Ai2 released a four-billion-parameter research agent alongside tooling for creating local search environments, questions, and grading criteria."

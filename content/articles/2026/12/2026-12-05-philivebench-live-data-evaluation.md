@@ -2,6 +2,7 @@
 title: "An agent eval can separate tool procedure from scientific accuracy"
 date: "2026-12-05"
 importance: B
+editorialType: Research
 topic: AI
 summary: "PhiLiveBench evaluates agents on Earth-observation tasks spanning live, snapshot-dependent and fixed sources. It scores the workflow separately from the answer, using different checks for numeric results, open responses and generated artefacts. Following the expected tool sequence did not necessarily mean producing a better answer. The transferable lesson is to test workflow invariants and outcome quality separately; the domain scores and model ranking should not be assumed to carry over to platform operations."
 seoDescription: "PhiLiveBench separately scores an agent’s tool use and its scientific output across live, snapshot-dependent and fixed data sources."

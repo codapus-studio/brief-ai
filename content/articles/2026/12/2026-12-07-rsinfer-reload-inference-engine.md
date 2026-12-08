@@ -2,6 +2,7 @@
 title: "RSInfer reloads inference code without restarting the GPU worker"
 date: "2026-12-07"
 importance: A
+editorialType: Research
 topic: AI
 summary: "Wu and colleagues built an inference engine that separates replaceable serving logic from resident GPU state. In their single-GPU Qwen3.8 test, selected code and configuration updates committed in 1.00–2.22 seconds; reloading model weights from disk still took 26.6 seconds in the same setup. The useful idea is to define which state is safe to keep and verify a clean start separately, so a warm rollback cannot hide an initialization bug. These are preprint measurements on the authors’ engine, not evidence that a production vLLM fleet can be upgraded without disruption."
 seoDescription: "RSInfer separates reloadable inference logic from GPU state and measures code updates, weight reloads and clean-start verification."

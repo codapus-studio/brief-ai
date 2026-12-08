@@ -2,14 +2,14 @@
 import Paper from '../../layouts/Paper.astro';
 import { blog } from '../../lib/blog';
 import { allArticles, displayDate } from '../../lib/editorial';
-import { classify } from '../../lib/classify';
+import { EDITORIAL_TYPES } from '../../lib/classify';
 
 const stories = await allArticles();
 const months = Map.groupBy(stories, ({ data }) => data.date.slice(0,7));
 const monthLabel = (month:string) => new Intl.DateTimeFormat('en-IE', {
   month:'long',year:'numeric',timeZone:'Europe/Dublin',
 }).format(new Date(month+'-01T12:00:00Z'));
-const types = ['News','Engineering','Research'].filter(type=>stories.some(({data})=>classify(data.evidence)===type));
+const types = EDITORIAL_TYPES.filter(type=>stories.some(({data})=>data.editorialType===type));
 ---
 <Paper title="AI infrastructure and agent engineering archive" description="Browse AI infrastructure, agent runtimes, inference and evaluation posts curated from engineering teams and researchers.">
   <h1 class="sr-only">All posts</h1>
@@ -33,9 +33,9 @@ const types = ['News','Engineering','Research'].filter(type=>stories.some(({data
     <section class="index-month" data-month-group={month} aria-labelledby={'month-'+month}>
       <h2 id={'month-'+month}>{monthLabel(month)}</h2>
       <div class="archive-grid">
-        {entries.map(({data,href})=><article class="index-entry post-card" data-type={classify(data.evidence)} data-source={data.source.title+" "+data.source.url}>
+        {entries.map(({data,href})=><article class="index-entry post-card" data-type={data.editorialType} data-source={data.source.title+" "+data.source.url}>
           <div class="card-meta">
-            <span class="index-type">{classify(data.evidence)}</span>
+            <span class="index-type">{data.editorialType}</span>
             <time class="index-date" datetime={data.date}>{displayDate(data.date)}</time>
           </div>
           <h3><a href={href}>{data.title}</a></h3>

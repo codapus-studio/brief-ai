@@ -2,6 +2,7 @@
 title: "AgentCore previews identifying agents that share an IAM role"
 date: "2026-12-04"
 importance: A
+editorialType: News
 topic: AI
 summary: "AWS’s December AgentCore notes describe a preview that lets tool-access policies distinguish agent workloads even when they share an IAM role. If the calling session carries origin identity, the policy can check the original subject and issuer in addition to the role. That gives platform teams a way to make exceptions by workload rather than cloning roles for every agent. It does not mean every invocation carries that identity or that the attribute is available outside the documented preview path. Missing identity should be an explicit test case, not an assumed impossibility."
 seoDescription: "AWS’s December AgentCore notes describe a preview that lets tool-access policies distinguish agent workloads even when they share an IAM role."

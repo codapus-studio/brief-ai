@@ -4,20 +4,20 @@ import Masthead from '../components/Masthead.astro';
 import Diagram from '../components/Diagram.astro';
 import { blog } from '../lib/blog';
 import { allArticles, displayDate, withBase } from '../lib/editorial';
-import { classify } from '../lib/classify';
+import { EDITORIAL_TYPES } from '../lib/classify';
 
 const all = await allArticles();
 const featured = all.slice(0, 3);
 const latest = all.slice(featured.length, featured.length + 10);
-const types = ['News','Engineering','Research'].map(name=>({name,count:all.filter(s=>classify(s.data.evidence)===name).length})).filter(x=>x.count);
+const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editorialType===name).length})).filter(x=>x.count);
 ---
 <Paper title={blog.name}>
   <Masthead name={blog.name} description={blog.description} />
   {featured.length > 0 && <section class="feature-section" aria-labelledby="featured">
     <h2 class="section-title" id="featured">Featured posts</h2>
     <div class="feature-grid">{featured.map((story,i)=>story && <article class="feature">
-      <a class="diagram-link" href={story.href} aria-label={'Read '+story.data.title}><Diagram index={i} theme={blog.theme} kind={classify(story.data.evidence)}/></a>
-      <p class="post-meta">{classify(story.data.evidence)} <span aria-hidden="true">·</span> <time datetime={story.data.date}>{displayDate(story.data.date)}</time></p>
+      <a class="diagram-link" href={story.href} aria-label={'Read '+story.data.title}><Diagram index={i} theme={blog.theme} kind={story.data.editorialType}/></a>
+      <p class="post-meta">{story.data.editorialType} <span aria-hidden="true">·</span> <time datetime={story.data.date}>{displayDate(story.data.date)}</time></p>
       <h3><a href={story.href}>{story.data.title}</a></h3>
       <p class="feature-dek">{story.data.summary}</p>
     </article>)}</div>
@@ -32,7 +32,7 @@ const types = ['News','Engineering','Research'].map(name=>({name,count:all.filte
       <ul class="reading-list">{latest.map(({data,href},i)=><li data-post-row>
        <div class="reading-row">
         <h3><a href={href}>{data.title}</a></h3>
-        <p class="post-meta">{classify(data.evidence)} · <time datetime={data.date}>{displayDate(data.date)}</time></p>
+        <p class="post-meta">{data.editorialType} · <time datetime={data.date}>{displayDate(data.date)}</time></p>
         <button type="button" class="preview-button" data-preview={i} aria-expanded={i===0?'true':'false'} aria-controls={'preview-'+i} hidden>Preview</button>
        </div>
        <article class="reading-preview" id={'preview-'+i}>

@@ -3,6 +3,7 @@ title: "HubSpot’s Aviator offers a blueprint for a shared agent platform"
 date: "2026-12-03"
 published: "2026-12-03"
 importance: A
+editorialType: Engineering
 topic: AI
 summary: "HubSpot embedded a common agent harness in the Java services its teams already owned. The platform handles common concerns like model adapters, tool discovery, and isolation; product teams retain ownership of what their agents do. A provider-neutral transcript helps the runtime switch models or resume later. For platform engineers, the useful boundary is between conversation recovery and execution recovery: restoring the transcript does not prove a side effect can be repeated safely."
 seoDescription: "HubSpot embedded a common agent harness in the Java services its teams already owned."

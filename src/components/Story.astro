@@ -1,13 +1,12 @@
 ---
 import { displayDate, rankLabels } from '../lib/editorial';
-import { classify } from '../lib/classify';
 const { story, lead = false, heading = 'h3' } = Astro.props;
 const { data, href } = story;
 const rank = data.importance as keyof typeof rankLabels;
 const Heading = heading;
 ---
-<article data-type={classify(data.evidence)} class:list={['story', { 'story-lead': lead }]}>
-  <p class="label"><span>{data.topic}</span><span>{rankLabels[rank]}</span><time datetime={data.date}>{displayDate(data.date)}</time></p>
+<article data-type={data.editorialType} class:list={['story', { 'story-lead': lead }]}>
+  <p class="label"><span>{data.topic} · {data.editorialType}</span><span>{rankLabels[rank]}</span><time datetime={data.date}>{displayDate(data.date)}</time></p>
   <Heading><a href={href}>{data.title}</a></Heading>
   <p class="summary">{data.summary}</p>
   <p class="stamp">{data.evidence}</p>
