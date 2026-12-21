@@ -4,7 +4,7 @@ import { withBase } from '../lib/editorial';
 import { blog } from '../lib/blog';
 import '../styles/paper.css';
 import '../styles/terminal.css';
-const { title, description = blog.description, post } = Astro.props;
+const { title, description = blog.description, post, noindex = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const url = new URL(pathname, Astro.site ?? blog.origin).href;
 const sentences = Array.from(new Intl.Segmenter('en', {granularity:'sentence'}).segment(description),
@@ -29,6 +29,7 @@ const structured = post ? {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {noindex && <meta name="robots" content="noindex" />}
   <title>{pageTitle}</title>
   <meta name="description" content={metaDescription} />
   <link rel="canonical" href={url} />
