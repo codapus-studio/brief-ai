@@ -1,0 +1,45 @@
+---
+import { withBase } from '../lib/editorial';
+
+const { confirmed = false } = Astro.props;
+const title = confirmed ? 'You’re subscribed.' : 'Check your inbox.';
+---
+<section class="signup-status" aria-labelledby="signup-status-title">
+  <p class="signup-status-label"><span aria-hidden="true">{confirmed ? '✓' : '✉'}</span> AI Brief Weekly</p>
+  <h1 id="signup-status-title">{title}</h1>
+  {confirmed ?
+    <p>Thanks for joining. Every Friday, we’ll send you five AI engineering reads, why they’re worth your time, and links to the originals.</p> :
+    <p>Look for an email from AI Brief Weekly and click <strong>Confirm your subscription</strong>. You’re not subscribed until you confirm. If you don’t see it after a few minutes, check your junk or spam folder.</p>}
+  <div class="signup-status-links">
+    <a class="signup-status-primary" href={withBase('#guides')}>Explore practical guides <span aria-hidden="true">→</span></a>
+    {confirmed ? <a href={withBase('articles/')}>Browse all posts</a> : <a href={withBase('#newsletter')}>Back to signup</a>}
+  </div>
+</section>
+<style>
+  .signup-status {
+    max-inline-size: 49rem;
+    margin: clamp(2.2rem,7vw,5.5rem) auto 0;
+    padding: clamp(1.35rem,4vw,2.7rem);
+    border: 1px solid var(--line);
+    border-block-start: 4px solid var(--accent);
+    background: var(--surface);
+  }
+  .signup-status-label {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    color: var(--accent);
+    font: 700 .76rem/1.45 var(--mono);
+    letter-spacing: .075em;
+    text-transform: uppercase;
+  }
+  .signup-status-label span { display: grid; place-items: center; inline-size: 1.33rem; block-size: 1.33rem; background: var(--wash); }
+  .signup-status h1 { font-size: clamp(2rem,1.35rem + 2.45vw,3.55rem); line-height: 1.11; margin: .55rem 0 .65rem; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .signup-status > p:not(.signup-status-label) { max-inline-size: 53ch; margin: 0; color: var(--sub); line-height: 1.65; }
+  .signup-status-links { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.15rem; margin-block-start: 1.3rem; }
+  .signup-status-links a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .17em; }
+  .signup-status-links .signup-status-primary { color: var(--surface); background: var(--accent); padding: .6rem .8rem; border-radius: .18rem; text-decoration: none; }
+  .signup-status-primary:hover { background: var(--focus); }
+  .signup-status-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+</style>
