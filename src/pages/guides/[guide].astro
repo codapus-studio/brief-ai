@@ -4,27 +4,268 @@ import Paper from '../../layouts/Paper.astro';
 import { allGuides, displayDate, withBase } from '../../lib/editorial';
 
 export async function getStaticPaths() {
-  return (await allGuides()).map(({entry,data})=>({params:{guide:entry.id},props:{entry,data}}));
+  const guides = await allGuides();
+  return guides.map(({entry,data})=>({
+    params:{guide:entry.id},
+    props:{entry,data, related:guides.filter(guide=>guide.entry.id!==entry.id)},
+  }));
 }
-const { entry, data } = Astro.props;
-const { Content } = await render(entry);
+const { entry, data, related } = Astro.props;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(({depth})=>depth===2);
 const post = {...data, source: data.sources[0], topic:'AI engineering guides'};
+const illustrations: Record<string,{filename:string, alt:string, caption:string}> = {
+  'benchmarking-llm-inference': {
+    filename: 'inference-benchmark.svg',
+    alt: 'Out of 600 requests, 504 were on time and 480 were both on time and usable.',
+    caption: 'The numbers are from the worked example, not a live benchmark.',
+  },
+  'evaluating-ai-agents': {
+    filename: 'agent-source.svg',
+    alt: 'The approved table and cache both report 42. Only the approved table passes the source check.',
+    caption: 'Same number, different evidence.',
+  },
+};
+const illustration=illustrations[entry.id];
 ---
 <Paper title={data.title} description={data.summary} post={post}>
-  <article class="guide-article">
-    <p class="post-meta"><a href={withBase('#guides')}>Practical guides</a> · <time datetime={data.date}>{displayDate(data.date)}</time></p>
-    <h1>{data.title}</h1>
-    <p class="guide-summary">{data.summary}</p>
-    <div class="guide-body"><Content /></div>
-    <h2>Original sources</h2>
-    <ul>{data.sources.map(({title,url})=><li><a href={url}>{title}</a></li>)}</ul>
+  <article class="guide-shell" aria-labelledby="guide-title">
+    <header class:list={["guide-header", { "has-guide-art": illustration }]}>
+      <div class="guide-heading">
+      <a class="guide-back" href={withBase('#guides')}>← Practical guides</a>
+      <p class="guide-meta"><span>Engineering guide</span><time datetime={data.date}>{displayDate(data.date)}</time></p>
+      <h1 id="guide-title">{data.title}</h1>
+      <p class="guide-summary">{data.summary}</p>
+      </div>
+      {illustration && <figure class="guide-art">
+        <img src={withBase('guides/art/'+illustration.filename)} alt={illustration.alt} width="430" height="255" decoding="async" />
+        <figcaption>{illustration.caption}</figcaption>
+      </figure>}
+    </header>
+
+    <div class="guide-layout">
+      <aside class="guide-outline">
+        <details class="guide-outline-details">
+        <summary id="guide-outline-heading">On this page</summary>
+        <nav aria-labelledby="guide-outline-heading">
+          <ol>
+            {sections.map(({slug,text})=><li><a href={'#'+slug}>{text}</a></li>)}
+            <li><a href="#original-sources">Original sources</a></li>
+          </ol>
+        </nav>
+        </details>
+      </aside>
+
+      <div class="guide-reading">
+        <div class="guide-prose"><Content /></div>
+        <section class="guide-sources" aria-labelledby="original-sources">
+          <h2 id="original-sources">Original sources</h2>
+          <ul>{data.sources.map(({title,url})=><li><a href={url}>{title}<span aria-hidden="true"> ↗</span></a></li>)}</ul>
+        </section>
+
+        {related.length > 0 && <section class="guide-related" aria-label="More practical guides">
+          <p>Read next</p>
+          {related.map(({href,data:guide})=><a href={href}>{guide.title}<span aria-hidden="true"> →</span></a>)}
+        </section>}
+      </div>
+    </div>
   </article>
 </Paper>
+
+<script>
+  const outline = document.querySelector<HTMLDetailsElement>('.guide-outline-details');
+  if (outline) {
+    const wide = matchMedia('(min-width: 57rem)');
+    const syncOutline = () => { outline.open = wide.matches; };
+    syncOutline();
+    wide.addEventListener('change', syncOutline);
+  }
+  document.querySelectorAll<HTMLTableElement>('.guide-prose table').forEach((table)=>{
+    if (!table.parentElement) return;
+    let section = table.previousElementSibling;
+    while (section && !/^H[23]$/.test(section.tagName)) section=section.previousElementSibling;
+    const scroll = document.createElement('div');
+    scroll.className = 'guide-table-scroll';
+    scroll.setAttribute('role','region');
+    scroll.setAttribute('aria-label', section?.textContent?.trim().slice(0,100) || 'Guide data table');
+    const sync = () => {
+      if (scroll.scrollWidth > scroll.clientWidth + 1) scroll.tabIndex = 0;
+      else scroll.removeAttribute('tabindex');
+    };
+    table.before(scroll);
+    scroll.append(table);
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(scroll);
+    observer.observe(table);
+  });
+</script>
+
 <style>
-.guide-article { max-width: 76ch; margin: 3rem auto; }
-.guide-article h1 { font-size: clamp(2rem,4vw,3rem); line-height:1.08; margin: 0.6em 0; overflow-wrap:anywhere; }
-.guide-summary { font-size: 1.15rem; line-height: 1.65; }
-.guide-body :global(h2) { margin-top: 1.8em; }
-.guide-body :global(table) { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; }
-.guide-body :global(th), .guide-body :global(td) { padding: .5em .7em; border-bottom: 1px solid currentColor; text-align: left; }
+.guide-shell {
+  max-inline-size: 67rem;
+  margin: clamp(1.6rem, 3.8vw, 3rem) auto 0;
+}
+.guide-header {
+  padding: clamp(1.2rem, 3.4vw, 2.45rem);
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--accent);
+  background: var(--surface);
+}
+.guide-header.has-guide-art {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.05rem,3vw,2rem);
+}
+.guide-heading { min-inline-size: 0; }
+.guide-art { margin: 0; min-inline-size: 0; }
+.guide-art img { display: block; inline-size: 100%; max-inline-size: 28rem; block-size: auto; }
+.guide-art figcaption { margin-block-start: .45rem; color: var(--sub); font-size: .79rem; line-height: 1.4; }
+.guide-back {
+  display: inline-block;
+  margin-block-end: 1.05rem;
+  color: var(--accent);
+  font-size: .86rem;
+  font-weight: 720;
+  text-underline-offset: .2em;
+}
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  align-items: center;
+  margin: 0;
+  color: var(--sub);
+  font: .76rem/1.5 var(--mono);
+  letter-spacing: .035em;
+}
+.guide-meta span {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.guide-header h1 {
+  max-inline-size: 31ch;
+  margin: .55rem 0 .75rem;
+  font-size: clamp(1.85rem, 1.25rem + 2.25vw, 3.15rem);
+  line-height: 1.13;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.guide-summary {
+  max-inline-size: 71ch;
+  margin: 0;
+  color: var(--sub);
+  font-size: clamp(1rem, .94rem + .28vw, 1.15rem);
+  line-height: 1.63;
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  margin-block-start: clamp(1.15rem, 3vw, 2.1rem);
+}
+.guide-reading {
+  min-inline-size: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: clamp(1.05rem, 3vw, 2.1rem);
+}
+.guide-outline {
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--wash) 58%, var(--surface));
+  min-inline-size: 0;
+}
+.guide-outline nav { display: block; }
+.guide-outline summary, .guide-related p {
+  margin: 0 0 .55rem;
+  color: var(--sub);
+  font: 700 .73rem/1.45 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.guide-outline summary { cursor: pointer; margin: 0; }
+.guide-outline details[open] summary { margin-block-end: .65rem; }
+.guide-outline ol {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  font-size: .89rem;
+  line-height: 1.42;
+}
+.guide-outline li + li { margin-block-start: .45rem; }
+.guide-outline a { text-decoration: underline; text-underline-offset: .16em; }
+.guide-prose {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, .97rem + .16vw, 1.08rem);
+  line-height: 1.72;
+}
+.guide-prose :global(> :first-child) { margin-block-start: 0; }
+.guide-prose :global(h2), .guide-sources h2 {
+  margin: 1.8rem 0 .65rem;
+  font-size: clamp(1.22rem, 1.07rem + .65vw, 1.52rem);
+  line-height: 1.24;
+  letter-spacing: -.016em;
+  scroll-margin-block-start: 5rem;
+}
+.guide-prose :global(h2:not(:first-child)) {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 1.28rem;
+}
+.guide-prose :global(p), .guide-prose :global(ul), .guide-prose :global(ol) { margin: .65rem 0 1rem; }
+.guide-prose :global(li + li), .guide-sources li + li { margin-block-start: .45rem; }
+.guide-prose :global(a), .guide-sources a, .guide-related a { color: var(--accent); text-underline-offset: .18em; }
+.guide-prose :global(code) {
+  font: .87em/1.5 var(--mono);
+  background: var(--wash);
+  padding: .1em .3em;
+  border-radius: .2rem;
+  overflow-wrap: anywhere;
+}
+.guide-prose :global(.guide-table-scroll) {
+  max-inline-size: 100%;
+  margin: 1rem 0 1.2rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.guide-prose :global(.guide-table-scroll:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+.guide-prose :global(table) {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .92em;
+  line-height: 1.46;
+}
+.guide-prose :global(.guide-table-scroll table) { min-inline-size: 32rem; }
+.guide-prose :global(th), .guide-prose :global(td) {
+  padding: .68rem .72rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.guide-prose :global(th) { background: var(--wash); color: var(--ink); }
+.guide-prose :global(tr:nth-child(even) td) { background: color-mix(in srgb, var(--wash) 38%, var(--surface)); }
+.guide-prose :global(tbody tr:last-child td) { border-block-end: 0; }
+.guide-prose :global(th[align=right]), .guide-prose :global(td[align=right]) { text-align: end; font-variant-numeric: tabular-nums; }
+.guide-prose :global(th:first-child:nth-last-child(3)) { inline-size: 56%; }
+.guide-sources { margin-block-start: 1.6rem; padding-block-start: .25rem; border-block-start: 1px solid var(--line); }
+.guide-sources h2 { margin-block-start: 1rem; }
+.guide-sources ul { margin: .6rem 0 0; padding-inline-start: 1.15rem; overflow-wrap: anywhere; }
+.guide-related {
+  margin-block-start: 1.6rem;
+  padding: .95rem 1.05rem;
+  background: var(--wash);
+  border-inline-start: 3px solid var(--accent);
+}
+.guide-related a { font-weight: 720; }
+@media (min-width: 57rem) {
+  .guide-header.has-guide-art { grid-template-columns: minmax(0, 1fr) minmax(18rem, .68fr); }
+  .guide-layout { grid-template-columns: minmax(0, 1fr) minmax(12rem, 14.2rem); align-items: start; gap: 1.35rem; }
+  .guide-reading { grid-column: 1; grid-row: 1; }
+  .guide-outline { grid-column: 2; grid-row: 1; position: sticky; inset-block-start: 1rem; }
+}
 </style>
