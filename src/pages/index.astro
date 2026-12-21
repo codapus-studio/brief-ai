@@ -2,6 +2,7 @@
 import Paper from '../layouts/Paper.astro';
 import Masthead from '../components/Masthead.astro';
 import Diagram from '../components/Diagram.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import { blog } from '../lib/blog';
 import { allArticles, allGuides, displayDate, withBase } from '../lib/editorial';
 import { EDITORIAL_TYPES } from '../lib/classify';
@@ -60,6 +61,7 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
       })}
     </ul>
   </section>}
+  <NewsletterSignup />
   {types.length > 0 && <section class="topic-section" aria-labelledby="topics">
     <h2 class="section-title" id="topics">Browse by type</h2>
     <div class="topic-list">{types.map(({name,count})=><a href={withBase('articles/?type='+encodeURIComponent(name))}>{name} <span>{count} {count===1?'post':'posts'}</span></a>)}</div>

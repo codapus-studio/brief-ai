@@ -1,0 +1,29 @@
+---
+import Paper from '../../layouts/Paper.astro';
+import { withBase } from '../../lib/editorial';
+---
+<Paper title="Newsletter privacy" description="How AI Brief Weekly uses your email address and how to unsubscribe.">
+  <article class="newsletter-privacy" aria-labelledby="privacy-title">
+    <a class="back" href={withBase('#newsletter')}>← AI Brief Weekly</a>
+    <h1 id="privacy-title">Newsletter privacy</h1>
+    <p>AI Brief Weekly is run by Codapus Studio. We use your email address to confirm your subscription, send the weekly issue, and manage delivery and unsubscribes. We don’t add you to Quantum Brief or another list when you sign up here.</p>
+    <p>When you submit the form, your email address goes directly to Buttondown, the service we use to manage subscribers and deliver email. See <a href="https://buttondown.com/legal/privacy">Buttondown’s privacy policy</a> and its <a href="https://buttondown.com/legal/gdpr-eu-compliance">information for EU subscribers</a>. Newsletter signup is separate from the website’s optional analytics.</p>
+    <p>You’ll need to confirm your address before you receive weekly issues. You can withdraw your consent whenever you want using the unsubscribe link in each issue. For questions or requests about your newsletter data, email <a href="mailto:ai.brief@codapus.studio">ai.brief@codapus.studio</a>.</p>
+  </article>
+</Paper>
+<style>
+  .newsletter-privacy {
+    max-inline-size: 48rem;
+    margin: clamp(1.4rem,4vw,3rem) auto 0;
+    padding: clamp(1.1rem,3vw,2.2rem);
+    border: 1px solid var(--line);
+    border-block-start: 3px solid var(--accent);
+    background: var(--surface);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .newsletter-privacy h1 { margin: .5rem 0 .9rem; line-height: 1.15; font-size: clamp(1.85rem,1.45rem + 1.9vw,2.8rem); }
+  .newsletter-privacy p:last-child { margin-block-end: 0; }
+  .newsletter-privacy a { text-decoration: underline; text-underline-offset: .18em; }
+  .newsletter-privacy .back { color: var(--accent); font-weight: 700; font-size: .88rem; }
+</style>

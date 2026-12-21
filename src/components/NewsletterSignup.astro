@@ -1,0 +1,88 @@
+---
+import { withBase } from '../lib/editorial';
+
+const signupUrl = 'https://buttondown.com/api/emails/embed-subscribe/sotiris.zacharopoulos';
+---
+<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-intro">
+    <p class="newsletter-kicker"><span aria-hidden="true"></span> The Friday email</p>
+    <h2 id="newsletter-title">AI Brief Weekly</h2>
+    <p class="newsletter-description">Five AI engineering reads worth your time, every Friday. A short note on why each one matters, plus links to the original sources.</p>
+  </div>
+  <form action={signupUrl} method="post" class="newsletter-form" aria-labelledby="newsletter-title">
+    <label for="newsletter-email">Email address</label>
+    <div class="newsletter-input-row">
+      <input id="newsletter-email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" placeholder="you@example.com" aria-describedby="newsletter-help" required />
+      <input type="hidden" name="embed" value="1" />
+      <button type="submit">Subscribe <span aria-hidden="true">→</span></button>
+    </div>
+    <p id="newsletter-help">Confirm by email. Unsubscribe anytime. <a href={withBase('newsletter/privacy/')}>Newsletter privacy</a>.</p>
+  </form>
+</section>
+<style>
+  .newsletter {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1.05rem,3vw,1.9rem);
+    margin-block-start: clamp(1.35rem,3.2vw,2.4rem);
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--accent);
+    background: var(--surface);
+    scroll-margin-block-start: 6rem;
+  }
+  .newsletter-intro, .newsletter-form, .newsletter-input-row { min-inline-size: 0; }
+  .newsletter-kicker {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    color: var(--accent);
+    font: 700 .73rem/1.45 var(--mono);
+    letter-spacing: .075em;
+    text-transform: uppercase;
+  }
+  .newsletter-kicker span { inline-size: .45rem; block-size: .45rem; background: currentColor; }
+  .newsletter h2 {
+    margin: .28rem 0 .45rem;
+    font-size: clamp(1.45rem,1.15rem + 1.15vw,2.12rem);
+    line-height: 1.16;
+    letter-spacing: -.025em;
+  }
+  .newsletter-description {
+    max-inline-size: 47ch;
+    margin: 0;
+    color: var(--sub);
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+  .newsletter-form label { display: block; margin-block-end: .36rem; font-size: .88rem; font-weight: 700; }
+  .newsletter-input-row { display: grid; gap: .55rem; }
+  .newsletter input[type="email"], .newsletter button {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 2.85rem;
+    border-radius: .18rem;
+    padding: .56rem .8rem;
+    font: inherit;
+  }
+  .newsletter input[type="email"] { border: 1px solid var(--sub); background: var(--surface); color: var(--ink); }
+  .newsletter input[type="email"]::placeholder { color: var(--sub); opacity: 1; }
+  .newsletter button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    cursor: pointer;
+    font-weight: 720;
+  }
+  .newsletter button span { margin-inline-start: .2rem; }
+  .newsletter button:hover { background: var(--focus); border-color: var(--focus); }
+  .newsletter :is(input, button, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  #newsletter-help { color: var(--sub); font-size: .79rem; line-height: 1.45; margin: .55rem 0 0; }
+  #newsletter-help a { text-decoration: underline; text-underline-offset: .15em; }
+  @media (min-width: 29rem) {
+    .newsletter-input-row { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+  @media (min-width: 52rem) {
+    .newsletter { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  }
+</style>
