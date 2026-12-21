@@ -11,8 +11,7 @@ const title = confirmed ? 'You’re subscribed.' : 'Check your inbox.';
     <p>Thanks for joining. Every Friday, we’ll send you five AI engineering reads, why they’re worth your time, and links to the originals.</p> :
     <p>Look for an email from AI Brief Weekly and click <strong>Confirm your subscription</strong>. You’re not subscribed until you confirm. If you don’t see it after a few minutes, check your junk or spam folder.</p>}
   <div class="signup-status-links">
-    <a class="signup-status-primary" href={withBase('#guides')}>Explore practical guides <span aria-hidden="true">→</span></a>
-    {confirmed ? <a href={withBase('articles/')}>Browse all posts</a> : <a href={withBase('#newsletter')}>Back to signup</a>}
+    <a class="signup-status-primary" href={withBase('articles/')}>Browse all posts <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <style>
