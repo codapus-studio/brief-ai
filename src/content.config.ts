@@ -19,6 +19,7 @@ const articles = defineCollection({
     title: z.string().min(1),
     date,
     published: date.optional(),
+    updated: date.optional(),
     editorialType: z.enum(EDITORIAL_TYPES),
     importance: z.enum(['A', 'B', 'C']),
     summary: z.string().min(1),
@@ -29,4 +30,12 @@ const articles = defineCollection({
     support: z.array(link).default([]),
   }),
 });
-export const collections = { articles };
+const guides = defineCollection({
+  loader: glob({ base: './content/guides', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string().min(1), date, updated: date.optional(),
+    summary: z.string().min(1), seoDescription: z.string().min(30).max(170),
+    sources: z.array(link).min(1),
+  }),
+});
+export const collections = { articles, guides };

@@ -3,10 +3,11 @@ import Paper from '../layouts/Paper.astro';
 import Masthead from '../components/Masthead.astro';
 import Diagram from '../components/Diagram.astro';
 import { blog } from '../lib/blog';
-import { allArticles, displayDate, withBase } from '../lib/editorial';
+import { allArticles, allGuides, displayDate, withBase } from '../lib/editorial';
 import { EDITORIAL_TYPES } from '../lib/classify';
 
 const all = await allArticles();
+const guides = await allGuides();
 const featured = all.slice(0, 3);
 const latest = all.slice(featured.length, featured.length + 10);
 const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editorialType===name).length})).filter(x=>x.count);
@@ -20,6 +21,15 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
       <p class="post-meta">{story.data.editorialType} <span aria-hidden="true">·</span> <time datetime={story.data.date}>{displayDate(story.data.date)}</time></p>
       <h3><a href={story.href}>{story.data.title}</a></h3>
       <p class="feature-dek">{story.data.summary}</p>
+    </article>)}</div>
+  </section>}
+  {guides.length > 0 && <section class="reading-section" aria-labelledby="guides">
+    <h2 class="section-title" id="guides">Practical guides</h2>
+    <div class="archive-grid">{guides.map(({data,href}) => <article class="index-entry post-card">
+      <p class="post-meta">Engineering guide</p>
+      <h3><a href={href}>{data.title}</a></h3>
+      <p class="card-summary">{data.summary}</p>
+      <p><a class="read-link" href={href} aria-label={'Read guide: '+data.title}>Read guide →</a></p>
     </article>)}</div>
   </section>}
   {types.length > 0 && <section class="topic-section" aria-labelledby="topics">

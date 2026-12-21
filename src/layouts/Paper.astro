@@ -20,7 +20,8 @@ const publisher = {'@type':'Organization', name:'Codapus Studio',url:'https://co
 const structured = post ? {
   '@context':'https://schema.org','@type':'BlogPosting',headline:title,description:metaDescription,
   datePublished:post.published ?? post.date, mainEntityOfPage:url, url, inLanguage:'en',
-  author:publisher,publisher, citation:[post.source.url], articleSection:post.topic,
+  author:publisher,publisher, citation:post.sources?.map((link: {url:string})=>link.url) ?? [post.source.url], articleSection:post.topic,
+  ...(post.updated ? {dateModified:post.updated} : {}),
 } : {'@context':'https://schema.org','@type':'Blog',name:blog.name,description:blog.description,url, publisher,inLanguage:'en'};
 ---
 <!doctype html>

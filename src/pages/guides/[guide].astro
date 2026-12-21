@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Paper from '../../layouts/Paper.astro';
+import { allGuides, displayDate, withBase } from '../../lib/editorial';
+
+export async function getStaticPaths() {
+  return (await allGuides()).map(({entry,data})=>({params:{guide:entry.id},props:{entry,data}}));
+}
+const { entry, data } = Astro.props;
+const { Content } = await render(entry);
+const post = {...data, source: data.sources[0], topic:'AI engineering guides'};
+---
+<Paper title={data.title} description={data.summary} post={post}>
+  <article class="guide-article">
+    <p class="post-meta"><a href={withBase('#guides')}>Practical guides</a> · <time datetime={data.date}>{displayDate(data.date)}</time></p>
+    <h1>{data.title}</h1>
+    <p class="guide-summary">{data.summary}</p>
+    <div class="guide-body"><Content /></div>
+    <h2>Original sources</h2>
+    <ul>{data.sources.map(({title,url})=><li><a href={url}>{title}</a></li>)}</ul>
+  </article>
+</Paper>
+<style>
+.guide-article { max-width: 76ch; margin: 3rem auto; }
+.guide-article h1 { font-size: clamp(2rem,4vw,3rem); line-height:1.08; margin: 0.6em 0; overflow-wrap:anywhere; }
+.guide-summary { font-size: 1.15rem; line-height: 1.65; }
+.guide-body :global(h2) { margin-top: 1.8em; }
+.guide-body :global(table) { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; }
+.guide-body :global(th), .guide-body :global(td) { padding: .5em .7em; border-bottom: 1px solid currentColor; text-align: left; }
+</style>

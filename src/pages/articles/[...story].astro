@@ -12,6 +12,13 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
 const publicationDate = data.published ?? data.date;
+const related: Record<string, {title:string, path:string}> = {
+  '2026/12/2026-12-12-grab-analytics-agent-answer-contracts': {title:'How to test that an AI agent used the right source',path:'guides/evaluating-ai-agents/'},
+  '2026/12/2026-12-19-harbor-atif-v2-agent-trajectories': {title:'How to test that an AI agent used the right source',path:'guides/evaluating-ai-agents/'},
+  '2026/12/2026-12-19-sagemaker-inference-recommendations-targets': {title:'How to benchmark LLM inference for real traffic',path:'guides/benchmarking-llm-inference/'},
+  '2026/12/2026-12-21-amd-glm-session-affinity': {title:'How to benchmark LLM inference for real traffic',path:'guides/benchmarking-llm-inference/'},
+};
+const guide = related[entry.id];
 ---
 <Paper title={data.title} description={data.summary} post={data}>
   <article class="article">
@@ -28,6 +35,10 @@ const publicationDate = data.published ?? data.date;
         <ul>{data.support.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}</ul>
       </>}
     </section>
+    {guide && <section class="sources">
+      <h2>Practical guide</h2>
+      <p><a href={withBase(guide.path)}>{guide.title}</a></p>
+    </section>}
   </article>
   <p class="archive-link"><a href={withBase('articles/')}>← All posts</a></p>
 </Paper>

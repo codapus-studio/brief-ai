@@ -17,3 +17,8 @@ export async function allArticles() {
     return { entry, path, href: withBase(`articles/${path}/`), data: entry.data };
   });
 }
+
+export async function allGuides() {
+  const entries = (await getCollection('guides')).sort((a,b) => a.id.localeCompare(b.id));
+  return entries.map(entry => ({entry, href: withBase(`guides/${entry.id}/`), data: entry.data}));
+}

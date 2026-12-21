@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      search_changes: ${{ steps.search_changes.outputs.search_changes }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
@@ -32,6 +34,11 @@ jobs:
         env:
           PAGES_SITE: ${{ steps.pages.outputs.origin }}
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+      - name: Identify changed public URLs
+        id: search_changes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+        continue-on-error: true
+        run: node scripts/indexnow.mjs plan
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.private == false
         with:
@@ -50,3 +57,22 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+
+  notify-search:
+    name: Notify IndexNow
+    needs: [build, publish]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build.outputs.search_changes != '' && needs.build.outputs.search_changes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Verify live pages and notify IndexNow
+        run: node scripts/indexnow.mjs notify
+        env:
+          SEARCH_CHANGES: ${{ needs.build.outputs.search_changes }}

@@ -48,3 +48,9 @@ Write the editorial summary or analysis here in your own words.
 The workflow reads the site's origin and base path from GitHub Pages so project links work under `/repository-name/` and do not assume the website lives at the domain root.
 
 Choose `editorialType` independently of A/B/C importance: **News** for announcements or release coverage, **Engineering** for a practical implementation, case study or guide, and **Research** for a study or paper. The type is required and does not change the URL or publication order.
+
+## Guides and search discovery
+
+- Long-lived engineering guides live in `content/guides/` and are linked from the homepage. Use plain English, identify original sources, and distinguish worked examples and measurements.
+- An optional `updated: "YYYY-MM-DD"` on an article or guide marks a material change to the reader-facing content. Leave it alone for small copy changes. Sitemap `lastmod` uses that date or the original publication date; it is not the build timestamp.
+- Production pushes compare the generated sitemap with the previous live sitemap before deploying. After the deploy, the separate IndexNow job sends only new or materially updated article and guide URLs whose live rendered HTML exactly matches the new build. The ownership key file is public by design. Preview and manual deploys do not send submissions. HTTP 200/202 from IndexNow does not establish indexing. If a submission fails, inspect the job and rerun the notification job for the same deployment while those versions are still live, or submit the affected URLs through Bing Webmaster Tools.
