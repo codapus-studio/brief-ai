@@ -4,7 +4,7 @@ date: "2026-12-14"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "LinkedIn’s Liger-Kernel team used a second kernel language to examine parts of its Triton implementation and identified avoidable tensor allocations. The useful lesson is how to attribute the improvement: the team also removed avoidable work in the existing Triton path, so the gain is not evidence that changing languages alone made training faster. Re-profile the simpler baseline before deciding whether to maintain a rewrite."
+summary: "LinkedIn’s Liger-Kernel team tried another kernel language and found tensor allocations the original Triton code didn’t need. The engineers also removed avoidable work from the Triton version, so the improvement doesn’t show that changing languages alone made training faster. Before committing to the rewrite, measure the original, the cleaned-up original and the alternative on the same inputs."
 seoDescription: "LinkedIn’s Liger-Kernel team used a second kernel language to examine parts of its Triton implementation and identified avoidable tensor allocations."
 evidence: "Dated engineering reading, 1 December; first-hand implementation account."
 source:

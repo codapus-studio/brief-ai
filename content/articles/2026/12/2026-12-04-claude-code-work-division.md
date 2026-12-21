@@ -4,7 +4,7 @@ date: "2026-12-04"
 importance: B
 editorialType: Research
 topic: AI
-summary: "Anthropic analysed about 400,000 interactive Claude Code sessions to study how users and the agent divide coding work. The report distinguishes decisions about what to build from decisions about how to implement it. That is a useful lens for a platform adoption study: a high rate of apparently successful sessions can coexist with substantial human involvement. The data are observational, drawn from one product, and do not establish causal time savings or apply directly to fully autonomous runs."
+summary: "Anthropic looked at about 400,000 interactive Claude Code sessions to see how people and the agent split the work. It separated decisions about what to build from decisions about how to build it. If you're evaluating an assistant, I'd track how much time people spend clarifying requirements and reviewing the patch, not just when the first code arrives. This study observed one product; it didn't establish time savings or measure fully autonomous runs."
 seoDescription: "Anthropic analysed about 400,000 interactive Claude Code sessions to study how users and the agent divide coding work."
 evidence: "Research reading · Published 27 October; observational, vendor-authored analysis."
 source:

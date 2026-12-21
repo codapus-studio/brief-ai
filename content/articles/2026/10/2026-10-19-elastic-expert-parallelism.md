@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "vLLM describes elastic scaling for a model whose experts are distributed across accelerator workers. Rather than rebuilding every communication connection, it prepares new peers while existing workers continue to serve, then activates them during a separate transition. Existing workers can keep using captured GPU execution graphs. It is an engineering result for a particular runtime, not a promise that every scale event is disruption-free."
+summary: "vLLM describes how it adds capacity to a running mixture-of-experts deployment. It gets new workers ready while existing ones keep serving, then brings the extra workers into use during a separate transition. That avoids rebuilding every communication connection up front and lets existing workers keep their captured GPU graphs. Measure tail latency and failures during the handover itself; results for vLLM and NIXL don’t guarantee a clean scale-up on every setup."
 seoDescription: "vLLM describes elastic scaling for a model whose experts are distributed across accelerator workers."
 evidence: "Archive reading · Implementation experiments in vLLM and NIXL."
 source:

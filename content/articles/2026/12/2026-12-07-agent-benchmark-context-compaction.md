@@ -4,7 +4,7 @@ date: "2026-12-07"
 importance: B
 editorialType: Research
 topic: AI
-summary: "An audit of Agents’ Last Exam found that the runner could summarize a conversation and lose the original task specification, even though the grader still checked the original deliverables. The authors restored that specification and made other repairs. Qwen3.8-27B improved by 8.4 percentage points to 67.4% on the evaluated Linux tasks. That is the effect of the repair bundle, not a measurement of compaction alone or a general model ranking."
+summary: "An audit of Agents' Last Exam found that its runner could shorten the context and drop the original requirements while the grader still checked them. After the authors restored the requirements and made other repairs, Qwen3.8-27B improved by 8.4 points to 67.4% on the 71-task Linux subset. That isn't a result for the context change alone. Before blaming the model, I'd check whether it still had the information needed to pass the test."
 seoDescription: "An Agents’ Last Exam audit found that context compaction could drop requirements the grader still enforced."
 evidence: "Research preprint · Submitted 2 December 2026; paired runs on a 71-task Linux subset."
 source:

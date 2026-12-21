@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Research
 topic: AI
-summary: "This preprint studies an operational failure mode in prefix-cached agent serving: load has fallen back to normal, but service performance has not yet recovered. The result is a reason to include a recovery phase in load tests, rather than considering an incident over as soon as traffic falls. The magnitude depends on the system and workload studied, so the important lesson is to measure the cache and queue recovery together."
+summary: "After a burst ends, an inference service can still be slow even though new requests have dropped back to normal. This preprint studies that gap in a setup that caches repeated prompt state for agents. Keep the load test running after you lower the arrival rate, and watch cache hits, queues and response times together. The recovery time depends on the system and traffic, so measure it on your own service."
 seoDescription: "A preprint studies why agent inference can stay slow after a traffic burst and how prefix-cache recovery affects serving."
 evidence: "Archive reading · Research preprint; deployment-specific effects."
 source:

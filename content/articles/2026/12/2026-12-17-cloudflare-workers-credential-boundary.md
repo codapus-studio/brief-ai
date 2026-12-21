@@ -4,7 +4,7 @@ date: "2026-12-17"
 importance: B
 editorialType: News
 topic: AI
-summary: "Cloudflare introduced Workers bindings for federating to external services without exposing the underlying tokens to application code in the credential-injecting path. The runtime can obtain and attach the external credential when making an authorized request. This reduces the places where a token can leak, but it does not stop code from exercising permissions granted to the binding. The distinction matters for inference providers and other services called from an application."
+summary: "Cloudflare Workers can attach an external service token at runtime without passing the token to your application code on that path. That's useful when a worker calls an inference provider and the code doesn't need to handle the credential itself. The worker can still do whatever its binding allows. Hiding the token is one check; limiting what preview and production workers are allowed to do is another."
 seoDescription: "Cloudflare moves provider credentials out of Worker code and what the evidence establishes."
 evidence: "Cloudflare’s release write-up documents runtime-managed credentials; it is not an independent security assessment."
 source:

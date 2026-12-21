@@ -4,7 +4,7 @@ date: "2026-12-10"
 importance: "C"
 editorialType: "Research"
 topic: "AI"
-summary: "A TileKV preprint shows why cache capacity is not the whole story when serving an LLM on CPUs. Its vLLM prototype reduces repeated reads and keeps cached state in a format Intel AMX can consume directly. The largest reported goodput gain, 48.3×, came on a specific long-document workload where the baseline frequently recomputed evicted content. It is an upper result in that comparison, not a general speedup claim or evidence that CPU serving beats GPUs."
+summary: "TileKV tries to make an LLM’s prompt cache cheaper to read on Intel AMX CPUs. Its vLLM prototype avoids repeated reads and keeps cached state in a format the CPU can use directly. The biggest reported goodput gain, 48.3×, came on a long-document workload where the baseline often had to rebuild evicted state. It’s the best result in that comparison, not a general CPU speedup or a comparison with GPUs."
 seoDescription: "TileKV tests CPU-friendly cache reads in vLLM and shows why goodput depends on workload, cache capacity and latency targets."
 evidence: "Preprint, Intel Xeon AMX prototype and latency-target experiments"
 source:

@@ -4,7 +4,7 @@ date: "2026-12-19"
 importance: C
 editorialType: Engineering
 topic: "AI"
-summary: "In an October engineering write-up, PostHog describes giving an agent evidence from three fixed CI queries, rather than asking it to look for anything unusual. The queries flag same-commit failure followed by a successful rerun, persistent failures on the default branch and slower workflows. An agent investigates those findings and can propose a pull request. One optimization cut a single job from 51 to 33 seconds, not the entire CI pipeline."
+summary: "PostHog starts its CI investigations with three fixed queries instead of asking an agent to look for anything unusual. They flag failures that pass on a same-commit rerun, ongoing failures on the default branch and slower workflows. An agent investigates and can propose a fix. In one example a job dropped from 51 to 33 seconds; the write-up doesn't claim the whole pipeline was that much faster."
 seoDescription: "A PostHog engineering read on detecting flaky checks and slow workflows with fixed queries before handing incidents to an agent."
 evidence: "Original engineering report by Raúl Negrón-Otero, 28 October; selected as an evergreen read, not current news."
 source:

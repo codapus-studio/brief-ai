@@ -4,7 +4,7 @@ date: "2026-12-07"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "vLLM maintainer Kevin Luu describes three distinct checks: pull-request CI, ongoing performance and accuracy measurement, and release validation. The project keeps test and release containers close by building them from shared stages and pins transitive Python dependencies to reduce unrelated breakages. The useful takeaway is not the size of vLLM’s CI budget. It is to match each check to the failure it can actually catch, including slowdowns that leave functional tests green."
+summary: "vLLM doesn't ask one test suite to do everything. Its maintainers separate pull-request checks from ongoing performance and accuracy tests and from the checks on the release artifact. They also share build stages between test and serving images and pin the full Python dependency graph. I'd start by assigning a broken request contract, slower tail latency and an image that can't start on the target hardware to three different checks."
 seoDescription: "vLLM separates pull-request CI, performance and accuracy benchmarks, and release checks to catch distinct classes of regression."
 evidence: "Engineering reading · Originally published 16 July 2026; first-hand release-process write-up."
 source:

@@ -4,7 +4,7 @@ date: "2026-12-19"
 importance: B
 editorialType: Research
 topic: "AI"
-summary: "Perplexity trained copies of a research model to coordinate through a shared message board. On its WANDR benchmark, four low-effort peers outscored one high-effort peer using the same trained policy in less than half the modeled time, but cost more in dollars. Another pairing moved both time and cost in the favorable direction. The result is a reason to compare specific configurations, not evidence that more agents make ordinary workloads faster or cheaper."
+summary: "Perplexity trained research agents to share a workspace and coordinate through a message board. On its WANDR benchmark, four low-effort agents beat one high-effort agent using the same trained policy in less than half the modeled time, but the team cost more. Another pairing improved both measures. The useful comparison isn't one agent versus four in the abstract; it's how long a specific setup takes and what it costs to produce a report you'd accept."
 seoDescription: "Perplexity’s Hydra study separates research-agent quality, modeled latency and dollar cost instead of treating parallelism as free."
 evidence: "First-party Hydra research write-up dated 16 December; the team comparison uses an internal benchmark and a modeled clock."
 source:

@@ -4,7 +4,7 @@ date: "2026-12-10"
 importance: "C"
 editorialType: "Engineering"
 topic: "AI"
-summary: "Hugging Face documented a 9 December SSH host-key rotation for Hub Git, Spaces and Jobs, including a hybrid post-quantum host key. It also updated the guidance after finding that older OpenSSH tooling could reject a known-hosts file containing the new key type. The operational lesson is to check the SSH client inside CI runners and build images, not just on a developer laptop. HTTPS and token-based access are not affected by this SSH change."
+summary: "Hugging Face rotated the SSH host keys for Hub Git, Spaces and Jobs on 9 December, including a hybrid post-quantum host key. It updated its guidance after finding that older OpenSSH tools could reject a known-hosts file with the new key type. Run the compatibility check from the same runner image that does the Git checkout, not just from your laptop. HTTPS and token-based access weren’t affected by this SSH change."
 seoDescription: "Hugging Face documents a post-quantum SSH host-key rotation and a compatibility trap for older OpenSSH clients in CI."
 evidence: "Hugging Face platform engineering write-up, updated 9 December"
 source:

@@ -4,7 +4,7 @@ date: "2026-12-15"
 importance: B
 editorialType: News
 topic: AI
-summary: "DeepSeek published V4.1 Flash 1214 under an MIT license. The pinned checkpoint is the useful unit to compare: a result for another Flash release is not a result for this one. The vLLM Ascend team also reports a decode benchmark on 64 NPUs, which gives a concrete deployment example. Those measurements are specific to its hardware and decode setup, not end-to-end latency for every serving configuration."
+summary: "DeepSeek released the V4.1 Flash 1214 weights under the MIT license. If you compare it with another model, pin this exact revision rather than treating all Flash releases as interchangeable. The vLLM Ascend team measured token generation on 64 NPUs, which gives you a real setup to look at. It doesn't tell you how long a full request will take on your hardware."
 seoDescription: "DeepSeek publishes V4.1 Flash 1214 weights. See the engineering implications and limits."
 evidence: "Official model card, with a separate hardware-specific vendor benchmark dated 14 December."
 source:

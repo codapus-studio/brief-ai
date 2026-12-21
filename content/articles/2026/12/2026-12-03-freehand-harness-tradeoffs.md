@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: Research
 topic: AI
-summary: "Microsoft researchers report higher scores and lower average cost for a lightweight harness across the tested frontier-model settings. Their lower-tier models favoured the first-party harnesses instead. That makes the system design question more interesting than the ranking: which workflow rules help a particular model, and which prevent it from adapting? The preprint is evidence for testing harness and model combinations together. It does not show that removing permission boundaries or review makes an agent safer in production."
+summary: "Microsoft's Freehand preprint found that a lighter harness improved scores and lowered average costs in the frontier-model settings it tested. The lower-tier models did better with their first-party harnesses. I'd keep the task and budget fixed and compare both harnesses with the model you're planning to use. The experiment doesn't show that removing permission checks or human review makes an agent safer in production."
 seoDescription: "Microsoft researchers report higher scores and lower average cost for a lightweight harness across the tested frontier-model settings."
 evidence: "Research preprint posted 1 December; benchmark results from the authors."
 source:

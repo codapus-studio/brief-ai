@@ -4,7 +4,7 @@ date: "2026-12-16"
 importance: B
 editorialType: News
 topic: AI
-summary: "AWS added four guardrail effects to AgentCore Policy, including redaction, withholding complete responses, and interrupting a stream. The operational distinction is whether the response is checked before any part is released or stopped after streaming has begun. These options apply at supported model and tool boundaries; they are not a guarantee that every sensitive value is detected or that already delivered content can be recalled."
+summary: "AWS added four ways for AgentCore Policy to handle a guardrail hit, including redacting content, holding a full response and interrupting a stream. The difference is what the client has already seen: stopping a stream doesn't take back the text it received. If your requirement is to release nothing before a check, measure what actually arrives at the client. AWS describes the controls, not how reliably they detect sensitive data."
 seoDescription: "AWS added four guardrail effects to AgentCore Policy, including redaction, withholding complete responses, and interrupting a stream."
 evidence: "AWS’s launch post describes the supported policy effects and deployment examples, not detection performance."
 source:

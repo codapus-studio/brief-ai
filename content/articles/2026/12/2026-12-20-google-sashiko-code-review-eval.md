@@ -4,7 +4,7 @@ date: "2026-12-20"
 importance: C
 editorialType: Engineering
 topic: "AI"
-summary: "In a November write-up, Google engineers describe Sashiko, a Gemini-based Linux patch reviewer. They report that it identified 75.8% of selected historical bugs that had passed human review and were later fixed. Because the benchmark starts with known buggy patches, the result says little about how much noise the reviewer produces on clean changes. That missing denominator is the useful lesson for teams adding AI review to CI."
+summary: "Google's Sashiko code reviewer found 75.8% of a selected set of Linux bugs that earlier human reviews had missed. That sounds useful, but the November write-up started with patches already known to contain bugs. It doesn't say how often the reviewer flags a clean change. If you're trying this in CI, add clean patches to the test and count how much incorrect feedback maintainers have to read."
 seoDescription: "Read Sashiko’s retrospective Linux patch result alongside the missing measure: actionable false alerts on clean changes."
 evidence: "Original Google Cloud engineering write-up dated 18 November; retrospective evaluation, selected as a learning read."
 source:

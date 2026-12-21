@@ -4,7 +4,7 @@ date: "2026-12-19"
 importance: B
 editorialType: News
 topic: "AI"
-summary: "Harbor finalized an open format for exchanging agent run records and released its Python SDK on 18 December. ATIF v2.0 can link retries and subagent runs to their parents, and keep a tool call, its result and its error status together. That helps evaluation tooling compare runs across harnesses without rebuilding the parser for each one. The format does not replace live observability or make every converter lossless."
+summary: "Harbor released its ATIF v2.0 Python SDK on 18 December, giving agent tools a common way to store run records. The format can link a retry or child run to its parent and keep tool calls with their results and errors. The part worth checking is whether your exporter actually preserves those links and fields. What the format supports and what appears in your exported trace can be different."
 seoDescription: "What ATIF v2.0 records, where it complements OpenTelemetry, and what can disappear when agent logs are converted."
 evidence: "Harbor release notes and a first-party Google Open Source implementation write-up, both dated 18 December."
 source:

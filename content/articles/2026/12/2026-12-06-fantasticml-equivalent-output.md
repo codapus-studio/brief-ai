@@ -4,7 +4,7 @@ date: "2026-12-06"
 importance: A
 editorialType: Research
 topic: AI
-summary: "FantasticML brings together 48 expert-reviewed machine-learning research tasks, many with reproduced baselines. Its speed tests compare against a reference implementation on the same kind of accelerator and check that outputs still match within a tolerance. For engineering teams, that is a stronger test than asking whether a patch finishes sooner on an arbitrary run. The tasks are expensive, and the authors note that improvements can reuse known techniques. Passing the benchmark is not proof of a new discovery."
+summary: "FantasticML checks that faster ML code still produces equivalent outputs. Its 48 expert-reviewed research tasks include many reproduced baselines, and the timing comparison uses the same kind of accelerator with a declared tolerance for output differences. You can borrow the idea for one pipeline step: fix the inputs, check correctness and then compare repeated timings. A pass doesn't establish that the agent discovered a new technique."
 seoDescription: "FantasticML compares agent changes against strong ML baselines and checks that faster code still produces equivalent outputs."
 evidence: "Research preprint · Submitted 2 December; Berkeley author explanation published 5 December."
 source:

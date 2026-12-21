@@ -4,7 +4,7 @@ date: "2026-12-15"
 importance: B
 editorialType: News
 topic: AI
-summary: "Modal opened its Windows Sandboxes public beta on 14 December. The Windows Server 2025 microVMs use the same Sandbox API as its Linux offering, giving teams a hosted place to exercise Windows-specific PowerShell, .NET or desktop workloads. The shared API helps portability, but does not mean software that works locally will run unchanged. Check your installation, file access and isolation requirements before shifting a workflow."
+summary: "Modal now lets you run Windows Server 2025 sandboxes in public beta. They use the same Sandbox API as its Linux service, so teams have a familiar way to test PowerShell or other Windows-specific jobs. That doesn't make the two environments interchangeable. Start with one repeatable job and check that installs work, file access is limited and state doesn't carry over between runs."
 seoDescription: "Modal opens Windows Server sandboxes in public beta. See the engineering implications and limits."
 evidence: "Vendor release announcement, 14 December; public beta, not production qualification."
 source:

@@ -4,7 +4,7 @@ date: "2026-12-05"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "Restate’s TypeScript harness records model and tool steps so a restarted agent can reuse results already in its journal. It can also wait for an approval without tying up a worker. The hard case is a write that succeeds in another service but loses its acknowledgement: an earlier attempt may still have effects, and the journal alone cannot tell you what committed. Restate’s own coding benchmark was close to Pi, not a clear win. The useful takeaway is to design tool receipts and stable operation IDs alongside replay."
+summary: "With Restate's harness, a restarted agent can pick up results it already recorded and wait for an approval without holding a worker. The tricky case is an external write that went through but never returned a receipt. The local journal can't tell you whether it committed, so I'd test whether a stable operation ID lets the caller recover the result without making a second change. Restate's benchmark was close to Pi and didn't test this failure."
 seoDescription: "Restate journals agent steps for replay. See why an external write still needs a stable operation ID when its acknowledgement is lost."
 evidence: "Engineering reading · 3 December launch; vendor benchmark with overlapping uncertainty intervals."
 source:

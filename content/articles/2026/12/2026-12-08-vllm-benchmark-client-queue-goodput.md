@@ -4,7 +4,7 @@ date: "2026-12-08"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "A vLLM load test can report goodput while requests pile up in the load generator. In the reviewed version, a latency target applied to goodput starts at dispatch, not at scheduled arrival. Reporting both clocks helps separate benchmark-client backpressure from endpoint slowdown. The worked example is synthetic, not a measured model result."
+summary: "In the vLLM version checked here, goodput starts timing a request when the client sends it, not when it was meant to arrive. That can hide time spent waiting in the load generator. In a made-up example with a 500 ms target, all 40 requests pass when measured from dispatch, but only two pass when measured from scheduled arrival. Record both clocks to see whether the queue is in your load generator or your serving setup."
 seoDescription: "Compare dispatch and arrival latency in vLLM benchmarks so client-side queues do not hide missed response targets."
 evidence: "vLLM documentation and pinned implementation checked 8 December 2026; timing example is synthetic."
 source:

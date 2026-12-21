@@ -4,7 +4,7 @@ date: "2026-12-12"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "Simon Willison’s new Datasette plugin manages a local llama.cpp server and lets readers choose which installed models their Datasette Agent can use. It is a small example of keeping the model process separate from the application that calls it. This is an alpha and a demo, not evidence of production performance."
+summary: "Simon Willison’s Datasette plugin manages a local llama.cpp server and lets you choose which installed models the Datasette Agent can use. It shows a useful serving pattern: the app can be up while the model server is down, and a model can be installed without being available to the agent. This is an alpha demo, not a production performance test."
 seoDescription: "A Datasette alpha plugin manages a local llama.cpp process and exposes selected models to its agent. See the app and serving split."
 evidence: "First-hand release walkthrough, 9 December; plugin version 0.1a0."
 source:

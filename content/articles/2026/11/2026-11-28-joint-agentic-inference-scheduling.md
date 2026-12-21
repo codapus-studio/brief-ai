@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Research
 topic: AI
-summary: "The JS² preprint studies speculative decoding and serving schedules together rather than treating them as independent tuning knobs. A speculative draft may make one request finish sooner, but shared serving capacity and the dependencies between agent steps can change the system-wide effect. The authors report evaluations spanning multiple workloads and serving traces. The reported gains belong to that setup, not every model, accelerator or traffic mix."
+summary: "A draft model can make one response faster without making the whole agent workflow faster. The JS² preprint looks at speculative decoding alongside scheduling, because agent steps depend on one another and share serving capacity with other requests. The authors tested several workloads and traces in vLLM and SGLang. Before changing both knobs in production, I'd replay the same traffic and compare the time for a complete agent run, not just how quickly tokens arrive."
 seoDescription: "The JS² preprint studies speculative decoding and serving schedules together rather than treating them as independent tuning knobs."
 evidence: "Archive reading · Research preprint with vLLM and SGLang experiments."
 source:

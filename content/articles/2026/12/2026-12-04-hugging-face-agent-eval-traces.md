@@ -4,7 +4,7 @@ date: "2026-12-04"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Hugging Face shows how its team assembled a long-running evaluation from versioned tasks, sandboxed execution, hosted model access and stored session traces. The useful part is the packaging: a repeated trial has a defined environment and leaves an artefact to inspect. The authors exercised one benchmark on their own infrastructure, not an independent portability test. Teams can borrow the evaluation structure without adopting every hosted component."
+summary: "A hosted model endpoint is only one part of a repeatable agent eval. Hugging Face's write-up shows how it pinned the tasks, isolated execution and saved traces to inspect later. I'd start by rerunning one failed case and seeing whether its saved model version, task and trace explain the failure. The exercise used Hugging Face's own infrastructure, so it doesn't demonstrate that the pieces are portable as a package."
 seoDescription: "Hugging Face shows how to assemble a repeatable agent evaluation with versioned tasks, isolated execution and saved traces."
 evidence: "Engineering reading · Published 28 November; hosted implementation case study."
 source:

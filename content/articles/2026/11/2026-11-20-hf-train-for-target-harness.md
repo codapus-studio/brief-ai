@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "The Hugging Face team freezes a model and uses reinforcement learning to adapt it to a particular harness and task distribution. Its examples report higher success and lower token use in the tested pairings. That makes harness compatibility something teams can measure and train for rather than assume. Improvements on those benchmarks do not say how the same adapter will perform when the user’s toolset, repository mix or harness changes."
+summary: "Hugging Face kept the base model fixed and used reinforcement learning to adapt it to a particular agent harness. The tested combinations completed more tasks and used fewer tokens, but a change in tools or the mix of repositories could change the result. Hold out entire repositories rather than just a few extra prompts. Then compare the adapter against the same base model again whenever the harness changes."
 seoDescription: "The Hugging Face team freezes a model and uses reinforcement learning to adapt it to a particular harness and task distribution."
 evidence: "Archive reading · Open training recipe and benchmark experiments."
 source:

@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "vLLM’s newer model runner can predict likely continuations by looking up repeated token sequences rather than loading a separate draft model. The target model still verifies the guesses. In the maintainers’ NVIDIA L4 tests, this improved throughput in some workloads, but the default settings lost throughput at higher concurrency and speculation raised the time to the first token in a single-request test. The practical takeaway: measure your own traffic mix before treating speculative decoding as a blanket speedup."
+summary: "Instead of running a separate draft model, vLLM can use repeated token sequences to guess what comes next, then check the guesses against the main model. The maintainers saw throughput improve on some NVIDIA L4 workloads, but the default settings lost throughput at higher concurrency. Speculation also made the first token slower in a single-request test. I'd measure first-token latency and throughput separately on the same traffic before enabling it by default."
 seoDescription: "vLLM’s newer model runner can predict likely continuations by looking up repeated token sequences rather than loading a separate draft model."
 evidence: "Engineering write-up · Maintainer benchmarks"
 source:

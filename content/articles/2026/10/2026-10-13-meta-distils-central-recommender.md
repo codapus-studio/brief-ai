@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Meta describes a shared foundation model for ad ranking across products, then transfers signals from it into smaller downstream systems rather than running that largest model against every live candidate. The takeaway is a deployment pattern, not an ads-specific metric: train with more computational headroom than you can afford at request time, then measure what survives the transfer. Meta’s results reflect its own data, rankers and serving constraints."
+summary: "Meta trains a shared model for ad ranking, but it does not run that large model against every candidate in production. Instead, it transfers what the larger model learned to smaller serving systems. If you have the same problem, compare the quality you keep with the latency you save at realistic traffic levels. Meta’s results come from its own data and rankers; they are not a forecast for yours."
 seoDescription: "Meta transfers signals from a shared ad-ranking foundation model to smaller downstream models rather than serving it on every request."
 evidence: "Archive reading · Meta architecture report with internal workload evidence."
 source:

@@ -4,7 +4,7 @@ date: "2026-12-20"
 importance: B
 editorialType: News
 topic: "AI"
-summary: "Databricks announced that its renamed Unity Ontology is open source in Unity Catalog OSS. The idea is to share metric definitions and business context across agents instead of rewriting them in each system prompt. Databricks says the managed service inherits governance from Unity Catalog and lets compatible agents submit proposed context changes. An open representation does not by itself port the same identity, permissions and review workflows to another deployment."
+summary: "Databricks released an initial Unity Ontology implementation in Unity Catalog OSS. The idea is to define a business term once, such as what counts as an active customer, and let different agents use it. The open-source prototype is available to try; the full managed Ontology Manager is generally available on Databricks. If you're considering self-hosting, test whether allowed and restricted callers see the right definitions and source links instead of assuming the managed permissions and review flow carry over."
 seoDescription: "Databricks separates shared business context from the model and describes governance, stewardship and portability in Unity Ontology."
 evidence: "First-party announcement dated 16 December; the managed Ontology Manager was announced as generally available."
 source:

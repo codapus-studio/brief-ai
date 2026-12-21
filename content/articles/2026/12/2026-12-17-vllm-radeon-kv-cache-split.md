@@ -4,7 +4,7 @@ date: "2026-12-17"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "In a 14 December engineering write-up, AMD explains why a long request can leave much of a GPU idle even when attention reads a large KV cache. Splitting the cached history gave the GPU more independent work in one Radeon configuration. For a single 32,768-token request, the traced attention time on the R9700 fell from 4.37 ms to 0.099 ms per layer in the compared kernels. That is not an end-to-end speedup or a claim about all GPUs or workloads."
+summary: "AMD gave a Radeon GPU more work to do in parallel by splitting the attention read across sections of its cache. On an R9700, the traced attention time for a single 32,768-token request went from 4.37 ms to 0.099 ms per layer in the compared kernels. That's one operation under one configuration. Measure the full time per output token before claiming the service itself got faster."
 seoDescription: "In a 14 December engineering write-up, AMD explains why a long request can leave much of a GPU idle even when attention reads a large KV cache."
 evidence: "First-hand kernel traces for a specific model, device, context length and concurrency."
 source:

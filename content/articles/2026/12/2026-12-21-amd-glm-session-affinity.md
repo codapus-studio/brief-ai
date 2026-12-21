@@ -4,7 +4,7 @@ date: "2026-12-21"
 importance: "B"
 editorialType: "Engineering"
 topic: "AI"
-summary: "AMD replayed coding-agent traces on a split prompt-processing and generation setup for GLM-5.3-FP8. At four concurrent sessions, sending each session back to the same prefill GPU raised the prefix-cache hit rate from 71% to 94% and reduced median time to first token from 7.81 to 2.11 seconds. Per-user generation speed was largely unchanged. The numbers describe one two-node setup and use router changes that were under review at publication."
+summary: "AMD replayed coding-agent traces with GLM-5.3-FP8 and sent each session back to the same GPU for prompt processing. With four concurrent sessions, cache hits rose from 71% to 94% and median time to first token fell from 7.81 to 2.11 seconds. The rate at which each user received later tokens barely changed. The results are from one two-node setup, with router changes still under review when the write-up came out."
 seoDescription: "AMD measured how session affinity changed cache hits and first-token latency on a split GLM-5.3-FP8 deployment across 16 MI300X GPUs."
 evidence: "18 December 2026 AMD engineering measurements using replayed AgentX traces, not a production SLA."
 source:

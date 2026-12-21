@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "AWS made its open-weight Ergo model generally available on Bedrock and separated the higher-throughput Turbo mode into a limited preview. The release gives platform teams another model to evaluate for coding workloads, but token speed and list prices do not tell you the cost of a correctly delivered change. Measure the full job, including retries and review, before changing routing. AWS’s own benchmark outcomes are not independent validation."
+summary: "Amazon's open-weight Ergo is available on Bedrock, while the higher-throughput Turbo mode was announced separately in limited preview. To decide whether to route coding tasks to Ergo, I'd pick tasks with an automated acceptance check and count what it costs to get a change that passes. Include failed attempts and record review time separately. AWS's launch benchmarks are a starting point, not validation for your own workload."
 seoDescription: "AWS made its open-weight Ergo model generally available on Bedrock and separated the higher-throughput Turbo mode into a limited preview."
 evidence: "AWS launch write-up dated 1 December; throughput and benchmarks are vendor-reported."
 source:

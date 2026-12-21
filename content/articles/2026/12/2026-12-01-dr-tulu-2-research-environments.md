@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: Research
 topic: AI
-summary: "Ai2 released a four-billion-parameter research agent alongside tooling for creating local search environments, questions, and grading criteria. The interesting part is the environment: developers can choose which documents an agent sees and rerun the same task without the live web changing underneath it. That makes debugging more repeatable, but a good result in a simulated environment does not establish that the agent will handle unfamiliar live sources equally well."
+summary: "Ai2 released a four-billion-parameter research agent and tools for setting up a local search environment. You can decide which documents the agent gets, write questions for those documents and run the same tests again without the web changing in between. This is useful for finding out whether a failed answer came from search or from the model's reading of the source. It doesn't tell you how well the agent will handle unfamiliar sources on the live web."
 seoDescription: "Ai2 released a four-billion-parameter research agent alongside tooling for creating local search environments, questions, and grading criteria."
 evidence: "Open research release · Author-reported results"
 source:

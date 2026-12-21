@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Research
 topic: AI
-summary: "IBM’s LLMON uses model-recognisable markup to distinguish instructions, structured data and other pieces of a long context. The release includes two experimental Granite checkpoints trained to read and produce that format. It is an example of co-designing the representation and the model rather than expecting ordinary JSON punctuation to communicate intent. These preview models do not turn formatting into an authorization boundary or remove the need for enforcement outside the model."
+summary: "IBM’s LLMON experiment gives models markup that distinguishes instructions from data and other parts of a long prompt. IBM released two experimental Granite checkpoints trained to read and produce it. It’s worth testing whether that helps the model interpret context and complete the task. Don’t mistake better parsing for better access control; permissions still have to be enforced outside the model."
 seoDescription: "IBM’s LLMON uses model-recognisable markup to distinguish instructions, structured data and other pieces of a long context."
 evidence: "Archive reading · IBM research write-up and experimental preview checkpoints."
 source:

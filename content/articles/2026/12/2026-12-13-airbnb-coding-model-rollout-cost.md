@@ -4,7 +4,7 @@ date: "2026-12-13"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Airbnb evaluates coding models on 241 tasks drawn from its engineers’ work, grouped into 14 benchmark suites. One model cost about the same per benchmark task as its predecessor, yet cost about 2.4 times as much per merged pull request and nine times as much per person in the group that mainly used it. Those measurements have different denominators. The rollout figures are from one internal comparison and do not show that switching models alone caused the increase."
+summary: "Airbnb uses 241 tasks from its engineers’ work to compare coding models across 14 benchmark suites. One model cost about the same per benchmark task as its predecessor, but about 2.4 times as much per merged pull request and nine times as much per person in the group that mainly used it. Those numbers answer different questions. One internal rollout doesn’t show that the model switch alone drove up spend."
 seoDescription: "Airbnb measures coding-model costs again after rollout. AI Brief explains the engineering implications and limits."
 evidence: "Dated engineering reading, 2 December; one reported rollout comparison, not a causal estimate."
 source:

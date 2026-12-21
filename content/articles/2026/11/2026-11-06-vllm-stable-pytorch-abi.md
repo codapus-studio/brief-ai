@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "vLLM migrated parts of its CUDA packaging to PyTorch’s stable binary interface so supported LibTorch releases can be updated without rebuilding the vLLM wheel. This is a useful example of reducing the version combinations that a serving team needs to build and distribute. It does not imply that every dependency or every hardware backend is compatible. The authors also note a small host-side trade-off in some eager execution scenarios."
+summary: "vLLM moved parts of its CUDA packaging to PyTorch’s stable binary interface so supported LibTorch releases can change without rebuilding the vLLM wheel. That can mean fewer combinations for a serving team to build and ship. It doesn’t cover every library or hardware backend, and the authors note a small host-side trade-off in some eager execution cases. Test imports, startup and real inference before treating a wheel change as routine."
 seoDescription: "vLLM uses PyTorch’s stable ABI for parts of its CUDA packaging so supported LibTorch releases can change without rebuilding the wheel."
 evidence: "Archive reading · vLLM migration report and CUDA wheel release."
 source:

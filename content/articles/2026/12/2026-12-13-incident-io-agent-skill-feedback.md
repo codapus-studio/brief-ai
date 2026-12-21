@@ -4,7 +4,7 @@ date: "2026-12-13"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "incident.io reviews how useful each invoked agent skill was once the team has resolved the incident. The review can flag stale or conflicting instructions and lets operators inspect the reason behind a rating. The company describes its internal experience, but does not publish a measured reduction in incident duration or prove the evaluator catches every misleading skill."
+summary: "incident.io reviews the agent skills used in an incident after responders have worked out what happened. A skill can run without error and still send the agent to an old dashboard or give it conflicting instructions. The review shows operators why a skill got its rating. The company describes how it works internally, but doesn’t report a reduction in incident duration or show that the evaluator catches every bad instruction."
 seoDescription: "incident.io reviews agent skills after an incident is resolved. AI Brief explains the engineering implications and limits."
 evidence: "Dated engineering reading, 3 December; first-hand design account without quantified impact."
 source:

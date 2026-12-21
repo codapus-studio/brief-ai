@@ -4,7 +4,7 @@ date: "2026-12-09"
 importance: B
 editorialType: Research
 topic: AI
-summary: "Mini-Frontier-Lab evaluates agents on 29 language-model research tasks spanning pretraining through reinforcement learning, plus a chained training exercise. The best of eight tested models reached the authors’ frontier target at a 3.4% pass@1 rate. That target measures whether a submitted training result meets a strong reference, not whether an agent wrote working code. The figure is specific to the benchmark’s tasks, budgets and reference points; it is not a general AI research success rate."
+summary: "Mini-Frontier-Lab gives agents 29 language-model research tasks and a separate exercise that chains training stages together. The best of eight tested models reached the authors’ target on just 3.4% of first attempts. A script that runs isn’t enough: the submitted training result must meet a strong reference. The score depends on the benchmark’s tasks, budgets and reference points, not on how often agents can do AI research in general."
 seoDescription: "Mini-Frontier-Lab scores AI agents on 29 language-model training tasks and distinguishes valid submissions from meeting a strong reference."
 evidence: "December 2026 benchmark paper; results depend on its budgets and task design."
 source:

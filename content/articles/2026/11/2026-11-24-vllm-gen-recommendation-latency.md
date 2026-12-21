@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "The vLLM-GR team describes an inference path for generative recommendation where a request can return several candidate item identifiers. Beam search keeps alternative partial IDs alive, can restrict them to a catalogue and shares earlier cached work across candidates. That differs from an open-ended chat completion, so conversational benchmarks do not capture its failure modes. The reported performance depends on settings such as beam width, batch size and the recommendation workload."
+summary: "A recommendation request can return several possible item IDs instead of one long answer. vLLM-GR keeps multiple candidates in play, can limit them to items in the catalogue, and reuses work they have in common. A chat benchmark won't tell you how that behaves at peak traffic. I'd vary the number of candidates while holding the batch load steady, then check whether the extra candidates improve recommendations enough to pay for the added work."
 seoDescription: "The vLLM-GR team describes an inference path for generative recommendation where a request can return several candidate item identifiers."
 evidence: "Archive reading · Project announcement and workload-specific benchmarks."
 source:

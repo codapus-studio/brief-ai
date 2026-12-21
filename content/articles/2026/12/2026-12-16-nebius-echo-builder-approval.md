@@ -4,7 +4,7 @@ date: "2026-12-16"
 importance: B
 editorialType: News
 topic: AI
-summary: "Nebius introduced Echo Builder mode for turning a cloud objective into a multi-step plan and applying it after user confirmation. The vendor says the mode is on by default in its console, while a Builder API is planned rather than part of this release. For platform teams, the announcement makes the review boundary worth testing: what exactly was approved, and what happens if state changes before execution?"
+summary: "Nebius Echo's Builder mode draws up a cloud change and asks you to confirm before applying it. Nebius says it's on by default in the console; the Builder API is still planned. I'd want to see whether the operations applied match the exact plan I reviewed, especially if something changes in between. The announcement doesn't establish safe retries or rollback."
 seoDescription: "Nebius introduced Echo Builder mode for turning a cloud objective into a multi-step plan and applying it after user confirmation."
 evidence: "Nebius’s release announcement establishes the described console flow, not drift protection, idempotency or rollback guarantees."
 source:

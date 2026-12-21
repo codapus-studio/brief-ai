@@ -4,7 +4,7 @@ date: "2026-12-14"
 importance: C
 editorialType: Research
 topic: AI
-summary: "A preprint models inference requests as distinct queues that share a finite key-value cache. In its fluid approximation, what matters is not only the amount of compute a request needs but also how cache capacity and bandwidth affect its service rate. The authors derive a priority rule and prove convergence under their assumptions. This is a scheduling result, not a serving benchmark or proof that the policy improves tail latency on a live GPU fleet."
+summary: "A preprint looks at how to schedule different inference queues when they share a key-value cache of limited size. A long request can hold cache space other requests need, and bandwidth affects how fast cached state can be read. The authors derive a priority rule and prove convergence under the assumptions of a model that treats arrivals as smooth rates. That doesn’t establish better tail latency on a real GPU fleet."
 seoDescription: "A preprint models inference requests as distinct queues that share a finite key-value cache."
 evidence: "Dated research reading, revised 1 December; theoretical model and preprint."
 source:

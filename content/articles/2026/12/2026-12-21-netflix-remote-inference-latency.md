@@ -4,7 +4,7 @@ date: "2026-12-21"
 importance: "B"
 editorialType: "Engineering"
 topic: "AI"
-summary: "Netflix describes moving inference out of the application process while keeping model and workflow deployments under a shared control plane. In a replay of one recommendation workload, the network hop added about 2 milliseconds to a 681-millisecond median for remote inference. Queueing and thread contention explained most of the remote setup’s median gap against co-location at equal CPU counts. It is a useful diagnostic example, not a ranking of deployment models or a benchmark of LLM serving."
+summary: "Netflix moved inference out of the application process but kept deployments under a shared control plane. In a replay of one recommendation workload, the network hop added about 2 milliseconds to a 681-millisecond median for remote inference. Queueing and thread contention explained most of the gap with a co-located setup at equal CPU counts. Before moving a service closer, check where the time is actually going; this wasn't an LLM benchmark."
 seoDescription: "Netflix compares JVM, co-located and remote inference in one recommendation workload and explains why queueing mattered more than the network hop."
 evidence: "Engineering reading from 11 December 2026; first-party architecture retrospective and a single recommendation-workload replay."
 source:

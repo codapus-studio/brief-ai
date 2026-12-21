@@ -4,7 +4,7 @@ date: "2026-12-16"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "AMD engineers nearly rewrote vLLM’s all-reduce after a profiler made it look like the dominant prefill cost in an eight-way tensor-parallel run. A bandwidth estimate put data transfer at 0.16–0.26 ms, far below the 7.81 ms delay between ranks in the trace. The team traced the gap to host-side scheduling and incomplete graph capture, then found a different GPU bottleneck after fixing those issues. The result is a debugging method, not a universal breakdown of inference costs."
+summary: "AMD nearly rewrote vLLM's all-reduce because it looked like the slowest part of prompt processing. In one eight-way setup, estimated data transfer took 0.16–0.26 ms, nowhere near the 7.81 ms delay between ranks in the trace. The team found host scheduling and incomplete graph capture were keeping GPUs waiting. Before you tune a collective, check when each rank arrived; the slow-looking operation might be where the wait shows up, not where it started."
 seoDescription: "AMD engineers nearly rewrote vLLM’s all-reduce after a profiler made it look like the dominant prefill cost in an eight-way tensor-parallel run."
 evidence: "AMD compares trace observations with a transfer estimate in one vLLM deployment; the estimate is not a direct measurement of wire time."
 source:

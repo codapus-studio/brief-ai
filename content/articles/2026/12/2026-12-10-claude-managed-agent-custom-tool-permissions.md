@@ -4,7 +4,7 @@ date: "2026-12-10"
 importance: "B"
 editorialType: "News"
 topic: "AI"
-summary: "Anthropic added per-tool permission policies to custom tools in Claude Managed Agents. A service can now ask Anthropic to evaluate each call or require explicit approval every time. The distinction that matters for platform teams is that the application still runs the custom tool and must enforce the result it receives. Unconfigured custom tools default to allowing calls, so inspect deployed definitions rather than assuming the new controls apply automatically."
+summary: "Anthropic added permission settings for individual custom tools in Claude Managed Agents. You can have the service assess each call or require explicit approval every time. Your application still runs the tool, so it has to honour the decision it receives. Custom tools without a policy default to allowing calls, so inspect what is deployed rather than assuming the new settings cover everything."
 seoDescription: "Claude Managed Agents adds per-tool approval policies for custom tools while leaving execution and enforcement with the client."
 evidence: "Anthropic release notes and tool permission reference"
 source:

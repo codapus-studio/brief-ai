@@ -4,7 +4,7 @@ date: "2026-12-20"
 importance: B
 editorialType: Engineering
 topic: "AI"
-summary: "Red Hat sent the same prompt twice and used Jaeger to split the vLLM server time into stages. On the second request, prefill fell from about 140 to 31 milliseconds, but generating the 64 output tokens still took 1.725 seconds. Total time on the model server fell by about 6%, much less than the change in prefill. This is one matched pair on an H200 slice, not a benchmark distribution."
+summary: "Red Hat traced two requests with the same prompt on one H200 slice. With a warm prefix cache, the time spent processing the prompt fell from about 140 to 31 milliseconds, but generating 64 tokens still took 1.725 seconds. Total time on the model server fell by only about 6%. That's why it's worth checking which stage is slow before assuming a warmer cache will fix the whole request."
 seoDescription: "A matched vLLM trace shows why a much faster prefill can make only a small difference to total request time."
 evidence: "First-party engineering example by Markell Rawls, 18 December; one cold/warm pair on one configuration."
 source:

@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "The vLLM team and Mistral explain why shipping support meant changing the serving stack, not just loading model weights. The write-up covers parallel processing for long inputs, a built-in draft decoder and splitting prompt processing from token generation. It is most useful as a concrete map of the choices behind a large-model rollout. Reported speedups are tied to the authors’ settings and are not a capacity plan."
+summary: "Getting Mistral Large 4 onto vLLM took more than loading its weights. The teams describe how they process long inputs in parallel, use a built-in draft decoder and split prompt processing from token generation. Read it as a breakdown of the choices behind a large-model rollout. The gains were measured on the authors’ setup, so test first-token latency and generation speed separately before using the numbers to size your own deployment."
 seoDescription: "The vLLM team and Mistral explain why shipping support meant changing the serving stack, not just loading model weights."
 evidence: "Archive reading · Implementation write-up by Mistral and the vLLM team."
 source:

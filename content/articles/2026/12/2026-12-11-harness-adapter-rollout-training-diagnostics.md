@@ -4,7 +4,7 @@ date: "2026-12-11"
 importance: "C"
 editorialType: "Engineering"
 topic: "AI"
-summary: "Hugging Face engineers share a practical guide to training small model adapters for particular coding-agent harnesses. One example cut truncated rollouts from 27.5% to 13.2% by increasing the token budget; another filtered tasks that gave all attempts the same reward. The transferable lesson is to check why the run ended and whether its reward signal distinguishes good from bad attempts before judging a training recipe. The reported numbers apply to specific model and harness configurations."
+summary: "Hugging Face’s guide shows what to inspect when a small adapter isn’t learning to work with a coding-agent harness. In one example, raising the token budget reduced cut-short runs from 27.5% to 13.2%; in another, the team filtered tasks where every attempt got the same reward. Before changing the trainer, find out why runs stopped and whether the score separates good attempts from bad ones. The numbers are from specific model and harness setups."
 seoDescription: "Hugging Face explains why truncated runs and equal-reward groups can make coding-agent adapter training stall."
 evidence: "First-hand training write-up with example runs"
 source:

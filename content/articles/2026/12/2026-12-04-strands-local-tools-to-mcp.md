@@ -4,7 +4,7 @@ date: "2026-12-04"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "AWS’s Strands workshop takes a small application from a locally registered tool to an MCP server, then rebuilds the same application with the prebuilt harness. Keeping the task constant makes it easier to tell which complexity comes from the protocol and which work the harness takes over. The code is public and can be studied first; the default run expects Bedrock model access. The example is a learning lab, not a production reference architecture."
+summary: "AWS's Strands workshop starts with a locally registered tool, moves it behind an MCP server and then rebuilds the same app with the prebuilt harness. Keeping the app the same lets you see what the protocol adds and what the harness sets up for you. The materials are public, but the default run expects Bedrock model access. Use it to learn where the boundaries are, not as proof that the demo handles production permissions or safe retries."
 seoDescription: "An AWS Strands workshop follows one app from a locally registered tool to an MCP server and a prebuilt agent harness."
 evidence: "Engineering reading · Public workshop materials; not a new product release."
 source:

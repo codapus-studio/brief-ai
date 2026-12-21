@@ -4,7 +4,7 @@ date: "2026-12-18"
 importance: B
 editorialType: Engineering
 topic: "AI"
-summary: "LangChain’s raven-1 design ranks chunks of a long agent trace, sends selected excerpts to a second model, and points its citations back to the original trace. In its internal evaluation covering 23,767 question-and-answer pairs from six agents, 74.8% of returned evidence spans matched references. That measures agreement for spans the evaluator returned, not whether it retrieved every relevant span or answered correctly. For engineers building evaluation pipelines, the useful design is keeping citations auditable even after compressing the input."
+summary: "LangChain's raven-1 picks excerpts from a long agent trace and keeps links back to the full record. In an internal evaluation with 23,767 question-and-answer pairs from six agents, 74.8% of the evidence spans it returned matched the references. That's a useful check on the citations it gave, not a count of the evidence it missed or the answers it got right. If you shorten a trace for grading, make sure reviewers can still get back to the original event."
 seoDescription: "How LangChain reduces long agent traces for evaluation while preserving links to the original evidence."
 evidence: "First-party engineering report dated 16 December, with an internal evaluation and modeled cost comparisons."
 source:

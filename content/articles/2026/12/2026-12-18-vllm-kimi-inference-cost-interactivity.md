@@ -4,7 +4,7 @@ date: "2026-12-18"
 importance: B
 editorialType: Engineering
 topic: "AI"
-summary: "The vLLM and AMD team used separate pools for prompt processing and generation to serve Kimi K3.1 Pro across MI355X nodes. On its AgentX workload, one configuration reported 55.2 generated tokens per second per user and 63.1 million total tokens per modeled dollar; a different configuration reached 335.3 generated tokens per second per user at 5.74 million total tokens per modeled dollar. The results show two operating points, not simultaneous maxima, and do not establish end-to-end costs or real-user task success."
+summary: "vLLM and AMD tested two ways to serve Kimi K3.1 Pro with separate pools for reading prompts and generating replies. One setup delivered 55.2 generated tokens per second per user and 63.1 million total tokens per modeled dollar. Another delivered 335.3 generated tokens per second per user but only 5.74 million total tokens per modeled dollar. Those are two different setups on one benchmark, not a deployment price or a measure of how many real tasks succeeded."
 seoDescription: "An AMD and vLLM benchmark shows how serving configuration changes the trade-off between interactivity and modeled compute cost."
 evidence: "First-party benchmark dated 16 December. AgentX uses synthetic acceptance curves and a reference GPU-hour price; real-weight accuracy is tested separately."
 source:

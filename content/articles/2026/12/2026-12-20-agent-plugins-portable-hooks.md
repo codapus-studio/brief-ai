@@ -4,7 +4,7 @@ date: "2026-12-20"
 importance: B
 editorialType: News
 topic: "AI"
-summary: "Agent Plugins 1.1 adds a way for plugins to register handlers for events such as tool calls. Portable tool profiles give compatible clients a common description of operations such as file edits, even when their native tools are named differently. That can reduce integration work across coding agents, but support still depends on the client and version. A portable hook is not proof that all paths to an external action are governed."
+summary: "Agent Plugins 1.1 gives compatible clients a common format for running hooks on events such as tool calls or file edits. A plugin can describe the kind of operation it cares about instead of naming a different tool in every client. That's useful for reuse, but check whether the client and version you run actually emit the event. Keep authorization at the service or tool boundary rather than relying on an optional hook."
 seoDescription: "Agent Plugins 1.1 standardizes hook registration and tool profiles, but client support and enforcement boundaries still need verification."
 evidence: "16 December specification update described by Vercel, one of the project initiators."
 source:

@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "Anthropic compared responses from its new Rust API with its Python implementation using production-shaped traffic. Its existing tests passed at a high rate well before the shadow comparison showed acceptable parity, exposing behaviours that the test suite had not captured. The important part is the independent oracle, not simply the rewrite or the use of coding agents. Existing production behaviour can itself contain a bug, so discrepancies still require a human decision about expected behaviour."
+summary: "Anthropic could get its existing tests to pass before its new Rust API behaved like the Python service in production. Running the same requests through both versions exposed differences the tests had missed. That is the part I'd copy for an API migration, whether or not an agent wrote the code. A difference isn't automatically a regression: the old API can be wrong too, so someone still needs to decide which behaviour the contract should keep."
 seoDescription: "Anthropic compared responses from its new Rust API with its Python implementation using production-shaped traffic."
 evidence: "Archive reading · Anthropic production migration write-up."
 source:

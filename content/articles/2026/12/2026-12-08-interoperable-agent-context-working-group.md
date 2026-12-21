@@ -4,7 +4,7 @@ date: "2026-12-08"
 importance: A
 editorialType: News
 topic: AI
-summary: "OpenAI, Microsoft, NVIDIA and Notion backed a working group to make it easier to carry instructions, skills and knowledge between AI agents. Its 7 December letter builds on existing conventions such as MCP, AGENTS.md and Agent Skills, rather than introducing a replacement for them. An engineering team could use the same operating playbook with several agents instead of rebuilding it for each one. The letter does not ship a new specification or show how access revocation, private memory or audit history would move between products."
+summary: "OpenAI, Microsoft, NVIDIA and Notion want teams to be able to take their instructions, skills and knowledge with them when they change agents. Their 7 December letter proposes building on MCP, AGENTS.md and Agent Skills, not replacing them. Reusing the same runbook across tools would save work, but the letter doesn’t ship a new specification or show how private memory, access revocation or audit history would move."
 seoDescription: "OpenAI, Microsoft, NVIDIA and Notion back portable agent context, but their letter does not ship a new protocol or define access revocation."
 evidence: "Joint working-group letter, 7 December 2026; no released interoperability test or migration specification."
 source:

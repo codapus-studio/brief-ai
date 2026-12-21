@@ -4,7 +4,7 @@ date: "2026-12-15"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "Google’s engineering guide starts with general-purpose trace grading, then splits domain-specific checks into rules and model judgments. It recommends calibrating the judgments against human-labelled sessions and counting missed failures separately from false alarms. Its example illustrates the problem: a judge that passes all 20 sessions can agree with 18 correct labels while missing both failures. The 90% is a teaching example, not a measured result."
+summary: "Google's guide shows why it's worth testing an agent grader against examples people have labelled. Say 18 of 20 sessions are good: a grader that passes everything gets 90% agreement but misses both failures. That's a teaching example, not a measured result. Use direct rules for things you can check in the trace and count missed failures separately from false alarms."
 seoDescription: "Google shows why an agent judge needs domain labels. See the engineering implications and limits."
 evidence: "First-party implementation guide, 14 December; illustrative figures, not a benchmark."
 source:

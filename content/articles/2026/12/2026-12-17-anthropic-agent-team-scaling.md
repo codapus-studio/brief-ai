@@ -4,7 +4,7 @@ date: "2026-12-17"
 importance: A
 editorialType: Research
 topic: AI
-summary: "Anthropic reports that its most-used internal platform had roughly 43,000 agents running at a time by October. Separately, controlled tasks compared how quickly teams of different sizes reached the same quality target. In many of those experiments, larger teams got there faster, while smaller teams could eventually match them. For platform teams, the result suggests measuring elapsed time and total compute separately. The internal adoption numbers do not establish productivity gains, and the controlled results do not show that adding agents helps every workflow."
+summary: "Anthropic says its most-used internal platform had about 43,000 agents running at a time by October. That's an adoption figure, not a productivity result. In separate controlled tests, bigger teams often reached the same quality target sooner, although smaller teams could eventually match them. If you try this on your own workflows, count time to an accepted result, total compute and reviewer effort separately. Getting the answer faster doesn't mean it used less compute or will work on every task."
 seoDescription: "Anthropic reports that its most-used internal platform had roughly 43,000 agents running at a time by October."
 evidence: "First-party technical report combining internal observational data with controlled task experiments."
 source:

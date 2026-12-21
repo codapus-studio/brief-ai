@@ -4,7 +4,7 @@ date: "2026-12-18"
 importance: C
 editorialType: Engineering
 topic: "AI"
-summary: "A Tailscale engineer connected a hosted agent to a test network and checked the caller identity from a receiving service. The requests appeared under the user’s identity even though the agent asked before connecting to individual destinations. The write-up uses that observation to explain dedicated device tags and restricted network grants. It is a test of one integration and does not replace authorization inside the receiving app."
+summary: "A Tailscale engineer checked what a receiving service saw when a hosted agent connected to a test network. Even though the agent asked before reaching each destination, the network saw it as the human user. The write-up explains how dedicated device tags and restricted grants can give an agent its own network identity. Start by checking the caller your service actually sees, then check what that caller is allowed to do inside the app."
 seoDescription: "A Tailscale engineering read separates consent for a destination from the identity and permissions of the caller."
 evidence: "First-hand test published 14 December, included as an evergreen engineering read; one hosted-agent integration on a test network."
 source:

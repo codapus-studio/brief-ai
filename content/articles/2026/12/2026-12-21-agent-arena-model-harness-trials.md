@@ -4,7 +4,7 @@ date: "2026-12-21"
 importance: "B"
 editorialType: "Research"
 topic: "AI"
-summary: "Agent Arena researchers randomized both the model and the harness assigned to users starting real work sessions. Their design helps separate the contribution of the model from the wrapper that manages context and tool calls. The preprint distinguishes user-confirmed completion from signals such as tool reliability and overclaimed work. Those outcomes are useful for designing an internal evaluation, but they describe one platform and do not establish that its leaderboard transfers to another workload."
+summary: "Agent Arena randomly assigned both a model and a harness to users starting real work sessions. That lets the researchers separate the model choice from the software that manages context and tool calls. The preprint measures user-confirmed completion separately from tool reliability and cases where an agent claimed more than it did. That's a useful setup to borrow, but the ranking is for one platform, not a prediction for your workload."
 seoDescription: "Agent Arena randomizes model and harness assignment during live tasks, measuring user-confirmed completion separately from tool reliability."
 evidence: "16 December 2026 arXiv preprint; randomized live-platform assignment, not independent enterprise validation."
 source:

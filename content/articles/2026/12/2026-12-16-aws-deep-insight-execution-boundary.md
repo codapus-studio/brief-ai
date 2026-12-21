@@ -4,7 +4,7 @@ date: "2026-12-16"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "In a new Deep Insight write-up, AWS engineers describe running the agent and its generated analysis code in different environments. AgentCore Runtime handles orchestration, while Fargate runs the generated code from an image with pinned dependencies. The example is useful if you need to decide which runtime owns credentials, session state and outputs. AWS illustrates the design with one observed execution, not a comparative reliability study."
+summary: "AWS's Deep Insight uses AgentCore Runtime to coordinate the agent and a separate Fargate worker to run the code it generates. The worker runs an image with pinned dependencies, so you can reproduce the environment instead of guessing what changed. The useful design question is which runtime owns credentials, state and output. AWS shows one execution, not a reliability comparison."
 seoDescription: "In a new Deep Insight write-up, AWS engineers describe running the agent and its generated analysis code in different environments."
 evidence: "First-hand reference-implementation write-up, with architecture and one observed execution."
 source:

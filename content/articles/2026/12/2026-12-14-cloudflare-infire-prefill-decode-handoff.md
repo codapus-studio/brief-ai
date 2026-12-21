@@ -4,7 +4,7 @@ date: "2026-12-14"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Cloudflare published Infire, a Rust inference engine, and described how its example setup splits prompt processing from token generation. A router sends a request to both servers, then the prefill server transfers the prompt’s key-value cache over RDMA so the decoder can continue. That transfer and its failure modes become part of serving the request. Cloudflare’s example uses dedicated H200 machines and separate private workers; the design is not evidence that splitting a smaller deployment will improve its latency."
+summary: "Cloudflare released Infire, a Rust inference engine that can run prompt processing and token generation on different servers. In its example, the router sends the request to both and the prompt server transfers the key-value cache over RDMA so generation can continue. That gives you a new network dependency to measure and handle when it fails. Cloudflare shows this on dedicated H200 machines with private workers, not that the split makes smaller setups faster."
 seoDescription: "Cloudflare published Infire, a Rust inference engine, and described how its example setup splits prompt processing from token generation."
 evidence: "First-hand implementation write-up, 11 December; hardware-specific example."
 source:

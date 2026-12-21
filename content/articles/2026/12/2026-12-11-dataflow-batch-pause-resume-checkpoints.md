@@ -4,7 +4,7 @@ date: "2026-12-11"
 importance: "C"
 editorialType: "Engineering"
 topic: "AI"
-summary: "Google Cloud's 10 December engineering recap highlights a way to resume eligible Dataflow batch jobs from retained progress. The documentation says a repeated work-item failure can pause an opted-in job, but quota errors and resource stockouts do not trigger the same behaviour. That distinction matters for model-data preparation and offline inference: retaining pipeline state helps avoid rebuilding completed work, but it does not prove a separate API or sink received a write exactly once. This is an existing capability, not a new release on 10 December."
+summary: "Google’s 10 December recap explains an existing option for resuming eligible Dataflow batch jobs from saved progress. A repeated work-item failure can pause a job that opted in, but quota errors and resource stockouts don’t trigger the same behaviour. Saving progress can spare you from rebuilding finished work when preparing data or running offline inference. It doesn’t prove that a downstream API or database received a write exactly once."
 seoDescription: "Dataflow batch jobs can preserve checkpointed progress across some failures, while external writes need their own retry safeguards."
 evidence: "Google Cloud engineering recap and documented batch job behaviour"
 source:

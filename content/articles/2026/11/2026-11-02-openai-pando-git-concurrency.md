@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "OpenAI built a Git backend around concurrent pushes to many branches and higher download throughput while retaining Git client and protocol compatibility. The interesting trade-off is that ordering unrelated ref writes through one coordination point can preserve a convenient global view but constrains concurrency. Pando is an internal monorepo design, not a reason to replace ordinary Git hosting. Its workload measurements are the part worth borrowing."
+summary: "OpenAI built Pando for a monorepo with many agents pushing to different branches at the same time. It keeps Git client compatibility while aiming for higher download throughput and less contention between unrelated pushes. Before changing Git hosting, measure whether separate branch updates actually wait on the same coordination point in your repo. Pando solves a problem OpenAI was seeing internally; an ordinary repository may not have it."
 seoDescription: "OpenAI built a Git backend around concurrent pushes to many branches and higher download throughput while retaining Git client and protocol compatibility."
 evidence: "Archive reading · OpenAI’s internal source-control engineering case study."
 source:

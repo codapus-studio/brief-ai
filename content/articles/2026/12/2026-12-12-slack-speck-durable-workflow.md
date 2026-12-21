@@ -4,7 +4,7 @@ date: "2026-12-12"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Slack moved Speck, its internal coding agent, from an SDK sidecar to a runtime built around a durable workflow engine, an open-source agent framework and Slack-specific tools. The engineers using it still work in Slack Code channels. A third version that moves the agent into microVMs was still underway when the team published the post."
+summary: "Slack changed what runs Speck, its internal coding agent, without changing where engineers work with it. Slack Code channels stayed in place while the team moved from an SDK sidecar to a runtime built around a durable workflow engine, an open-source agent framework and Slack-specific tools. The move to microVMs was still underway at publication. The pull-request count shows adoption, not how much faster or better people worked."
 seoDescription: "Slack kept the coding-agent interface stable while replacing its backend with durable workflows. Its planned microVM migration is separate."
 evidence: "First-hand engineering case study, published 9 December. Reported pull-request volume is adoption evidence, not a productivity or quality measurement."
 source:

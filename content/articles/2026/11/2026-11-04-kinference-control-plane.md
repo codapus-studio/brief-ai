@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "Kinference is presented as an inference control plane for vLLM and Kubernetes. It combines tenant-facing controls such as token rate limits and usage accounting with inference-aware load balancing and policy. That separation gives platform teams a place to enforce a shared policy without adding the same code to every model service. The launch post describes project capabilities; it is not evidence that the controls match a particular billing or tenancy model."
+summary: "Kinference puts token quotas, usage accounting and load balancing in a shared control plane for vLLM on Kubernetes. That means each model server doesn’t need its own copy of every tenant rule. Try two tenants with different quotas, then have one send a burst of long prompts and inspect both admitted requests and recorded usage. The project introduction shows the controls it offers, not that they match your tenancy or billing rules."
 seoDescription: "Kinference is presented as an inference control plane for vLLM and Kubernetes."
 evidence: "Archive reading · Open-source project introduction."
 source:

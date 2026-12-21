@@ -4,7 +4,7 @@ date: "2026-12-18"
 importance: C
 editorialType: News
 topic: "AI"
-summary: "Kong opened a private beta that groups observed AI model and tool interactions by session instead of treating them as unrelated gateway requests. Operators can inspect captured turns and alert on signals such as latency, repeated tool failures or cache changes. It is not evidence that the gateway sees off-path work or can tell whether a task achieved its intended result."
+summary: "Kong's private beta groups model requests and tool calls into sessions, so you can see which turn led to a slow response or repeated tool failure. That view is useful when each gateway request looks fine on its own. Check which steps the gateway actually sees, especially when tools run elsewhere. A clean trace still doesn't tell you whether the user's task got done."
 seoDescription: "Kong’s private beta groups AI gateway telemetry by session. Task outcomes still need application-side evidence."
 evidence: "Kong announcement dated 17 December; private beta and vendor-described features, not an independent coverage test."
 source:

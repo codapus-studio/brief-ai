@@ -4,7 +4,7 @@ date: "2026-12-19"
 importance: B
 editorialType: News
 topic: "AI"
-summary: "AWS added numeric targets to SageMaker AI inference recommendation jobs for managed endpoints. Teams can ask for a maximum tail latency, minimum throughput or maximum cost per million output tokens, and see which candidate configurations meet the target. An AWS example shows why the traffic requirement matters: one result hit the latency target but only at one-third of the requested concurrency. The recommendation is evidence from the configured workload, not a production service guarantee."
+summary: "SageMaker AI can now test managed inference setups against numbers you give it for latency, throughput or cost. In AWS's example, one setup came in at about 7.4 seconds p90, below the 8.5-second limit, but handled only 16 of the 48 concurrent requests needed. Another carried all 48 at about 11.6 seconds p90. Neither passes both requirements, and a completed recommendation job is not a production guarantee."
 seoDescription: "AWS benchmarks managed inference configurations against an explicit numeric target and shows when latency passes but load does not."
 evidence: "AWS release announcement and accompanying first-party walkthrough dated 18 December; AWS documentation history lists the feature on 16 December."
 source:

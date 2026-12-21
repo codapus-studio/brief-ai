@@ -4,7 +4,7 @@ date: "2026-12-06"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "The vLLM team added support for Qwen4-35B-A3B across several accelerator families. Its 514 tokens per second figure is for one request on one NVIDIA B300 using the FP8 checkpoint, selected prompts and recommended sampling settings. That answers how quickly one stream can generate tokens under those conditions, not what a production endpoint can sustain with many users. The serving notes also describe keeping the model’s additional N-gram embeddings in host memory, making CPU memory and transfer behaviour part of the deployment decision."
+summary: "The Qwen4 figure of 514 tokens per second is for one stream on one NVIDIA B300 using the FP8 checkpoint, selected prompts and recommended sampling settings. That's not a throughput estimate for an endpoint with many users. The serving notes also describe keeping additional N-gram embeddings in host memory. I'd test under concurrency and watch host memory and transfer behaviour, instead of sizing a deployment from the single-request number."
 seoDescription: "Read vLLM’s Qwen4 single-request throughput result in context, and see what to measure before choosing GPU capacity."
 evidence: "Release engineering · 4 December; vLLM team measurements, single request on one B300."
 source:

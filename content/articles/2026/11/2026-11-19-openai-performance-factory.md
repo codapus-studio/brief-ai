@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "OpenAI describes turning repeated performance investigations into a Codex workflow, testing the diagnostic skill against past regressions and using subscriptions to start work on new signals. The useful pattern is to make the trigger, investigation context and expected diagnostic evidence explicit. Success on historical latency and availability cases does not establish that a workflow can explain every future incident, especially after telemetry, ownership or product behaviour changes."
+summary: "OpenAI turned recurring performance alerts into a workflow that gives Codex the investigation context and tests it on past regressions. The useful part is making the evidence requirements explicit, including when an incident needs a human. Replay closed alerts to check whether the workflow identifies the affected change and points to the right telemetry. Getting yesterday’s incidents right doesn’t make it reliable when monitoring or ownership changes."
 seoDescription: "OpenAI used Codex to repeat performance investigations and tested its diagnostic workflow against past regressions."
 evidence: "Archive reading · Internal operations case study and retrospective evaluation."
 source:

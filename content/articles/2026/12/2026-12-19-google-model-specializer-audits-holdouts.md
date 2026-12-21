@@ -4,7 +4,7 @@ date: "2026-12-19"
 importance: B
 editorialType: Research
 topic: "AI"
-summary: "Google Research’s Model Specializer prototype checks dataset splits, runs a baseline and tunes models through an agent workflow. An auditor cross-checks claims in the agent’s report against tool results, so a plausible metric does not pass merely because it sounds right. In a simulated-user study, enabling the auditor lowered the authors’ measured trajectory failure rate from 14.7% to 5.3%. That is evidence about the tested workflow, not a guarantee of tuning gains or production reliability."
+summary: "Google Research's Model Specializer prototype checks dataset splits, runs a baseline and tunes models. An auditor compares what the final report claims with what the tools actually returned. In a simulated-user study, switching the auditor on cut the measured run failure rate from 14.7% to 5.3%. That's encouraging for checking claimed results, but it doesn't show that tuning always helps or that the prototype is production-ready."
 seoDescription: "Google Research tested whether an auditor catches unsupported metrics and skipped baselines in an agent-run model-tuning workflow."
 evidence: "Google Research announcement dated 18 December and accompanying preprint; simulated users and rubric-based grading, not production usage."
 source:

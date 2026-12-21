@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "When Google Cloud evaluated a developer plugin, a grader reading only final replies marked three cases as failures. Casey West reports that the tool logs showed the required actions had actually happened. That matters if your release gate needs to prove that an agent ran a check, scoped a query or waited for an asynchronous result. This is a small internal case study, not a general error-rate estimate. Its value is the distinction between judging the execution and judging how the answer explains it."
+summary: "Casey West’s team had 11 prompts in an early evaluation of a developer plugin. A grader reading only the final reply marked three cases as failures, but the tool logs showed that the required actions had actually run. A release test should check both things: did the agent do the work, and did it tell the user what happened? This was one small internal test, not an estimate of how often graders get it wrong."
 seoDescription: "When Google Cloud evaluated a developer plugin, a grader reading only final replies marked three cases as failures."
 evidence: "Archive reading · Engineering case study; the initial suite had eleven prompts."
 source:

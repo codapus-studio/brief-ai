@@ -4,7 +4,7 @@ date: "2026-12-11"
 importance: "B"
 editorialType: "Engineering"
 topic: "AI"
-summary: "Meta engineers describe how Oblivious HTTP helps route WhatsApp Private Processing requests without giving the processing gateway the user's network address. A third-party relay sees the source address and encrypted message, while the gateway decrypts the request but sees the relay as its network peer. Meta also describes using chunked delivery for streaming. The design splits what different parties can see; it does not eliminate timing or size metadata or turn the system into unconditional anonymity."
+summary: "Meta uses Oblivious HTTP to keep the user’s IP address away from the gateway that handles WhatsApp Private Processing requests. A third-party relay sees the source address and encrypted message; the gateway can read the message but sees the relay as its network peer. Meta also describes how it sends streaming responses in chunks. The design separates what each side can see, but timing and message size still exist and it doesn’t guarantee anonymity."
 seoDescription: "Meta explains its use of Oblivious HTTP to separate source IPs from AI request contents while supporting streaming responses."
 evidence: "First-hand engineering account and IETF protocol specification"
 source:

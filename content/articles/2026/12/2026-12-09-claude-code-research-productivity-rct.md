@@ -4,7 +4,7 @@ date: "2026-12-09"
 importance: B
 editorialType: Research
 topic: AI
-summary: "Anthropic randomly offered Claude Code access to 400 social scientists and compared them with 560 researchers in the control group. Six months later, the access group reported starting about 14% more empirical projects, but the estimate for papers submitted or posted was uncertain. The study also examined early adopters, but that comparison was not randomized. For engineering teams measuring agent rollouts, it is a useful example of how adoption and extra activity can move before the outcome you care about."
+summary: "Anthropic randomly offered Claude Code access to 400 social scientists and compared them with a control group of 560. After six months, the access group reported starting about 14% more empirical projects, but the estimate for papers submitted or posted was uncertain. The separate comparison of early adopters wasn’t randomised. For an engineering rollout, the lesson is to measure accepted work separately from how much work people start."
 seoDescription: "Anthropic’s randomized Claude Code trial found more research projects started, without a clear increase in papers submitted or posted."
 evidence: "Anthropic working paper and study report, 7 December 2026; not an engineering-team productivity trial."
 source:

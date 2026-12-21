@@ -4,7 +4,7 @@ date: "2026-12-08"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Meta engineers describe an agent that uses telemetry and encoded operating rules to propose changes to ads inference capacity. In one example, batching and a model-specific autoscaling policy let a model with about twice the compute per request fit roughly the previous model’s serving footprint. Engineers still review the proposals and oversee rollouts. The reported result is from Meta’s own fleet, and its plan for independent, automated validation is not a deployed result in the write-up."
+summary: "Meta uses an agent to turn fleet telemetry and operating rules into proposals for its ads inference service. Better batching and an autoscaling policy for one model let it do about twice the compute per request in roughly the previous model’s serving footprint. Engineers still review the proposals and oversee rollouts. That’s one example from Meta’s fleet; independent, automated validation was a plan, not something the team showed running in production."
 seoDescription: "Meta’s ads inference agent proposes fleet changes from telemetry. Its case study explains why independent production validation became the bottleneck."
 evidence: "First-hand Meta Engineering report, 7 December 2026; one model rollout is described in detail."
 source:

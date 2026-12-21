@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "HubSpot embedded a common agent harness in the Java services its teams already owned. The platform handles common concerns like model adapters, tool discovery, and isolation; product teams retain ownership of what their agents do. A provider-neutral transcript helps the runtime switch models or resume later. For platform engineers, the useful boundary is between conversation recovery and execution recovery: restoring the transcript does not prove a side effect can be repeated safely."
+summary: "HubSpot's teams kept their existing Java services and added a shared agent harness for things like model adapters, tool discovery and isolation. Each product team still decides what its agent is allowed to do. A transcript that isn't tied to one model provider helps if you need to switch models or resume a conversation. It doesn't tell you whether a write happened just before a crash, so the runtime needs a separate way to verify that."
 seoDescription: "HubSpot embedded a common agent harness in the Java services its teams already owned."
 evidence: "Engineering reading · Originally published 19 November"
 source:

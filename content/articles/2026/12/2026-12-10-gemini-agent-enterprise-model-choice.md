@@ -4,7 +4,7 @@ date: "2026-12-10"
 importance: "A"
 editorialType: "News"
 topic: "AI"
-summary: "Google is opening its Gemini business agent to models beyond its own Gemini family. Administrators can opt in to Claude Opus 5.5 or Sonnet 5.5 now, while Google says an OpenAI preview will start the following week. The change gives a platform team another way to test models inside an existing enterprise interface instead of rolling out a separate chat product for each provider. It does not show that the backends behave identically on connector access, tool calls, latency or cost, and the OpenAI preview was announced rather than released on 9 December."
+summary: "Google is letting administrators use Claude Opus 5.5 or Sonnet 5.5 inside the Gemini business agent. On 9 December, Google said an OpenAI preview would follow the next week; it wasn’t available at the time of the announcement. A shared front end makes it easier to try other models, but it doesn’t tell you whether connectors, tool permissions, latency or cost behave the same way."
 seoDescription: "Google expands model choice in its Gemini business agent with administrator-enabled Claude and a forthcoming OpenAI preview."
 evidence: "Google product announcement and administrator documentation"
 source:

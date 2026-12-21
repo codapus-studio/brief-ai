@@ -4,7 +4,7 @@ date: "2026-12-04"
 importance: A
 editorialType: Engineering
 topic: AI
-summary: "Perplexity added a JavaScript runtime that can launch multiple searches and filter the results before returning them to the model. In its same-model xhigh comparison, quality-adjusted recall rose from 78.7% to 80.5% and average spend fell from $5.57 to $3.85 per task. The bigger savings in the headline also count a model upgrade. The comparison used the first 100 tasks in Perplexity’s own research benchmark, not production workflows with side effects. The platform question is whether batching saves money without losing the evidence or status of individual calls."
+summary: "Perplexity's Code Mode can run several searches together, then filter what it sends back to the model. In its same-model xhigh test, quality-adjusted recall went from 78.7% to 80.5% and average cost went from $5.57 to $3.85 per task. The larger headline savings also include a change of model. This was the first 100 tasks of Perplexity's research benchmark, not production workflows with side effects, so I'd test whether batching preserves call status and evidence."
 seoDescription: "Perplexity added a JavaScript runtime that can launch multiple searches and filter the results before returning them to the model."
 evidence: "Vendor benchmark · Published 3 December; 100 selected benchmark tasks."
 source:

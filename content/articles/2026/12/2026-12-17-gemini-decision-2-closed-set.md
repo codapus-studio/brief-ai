@@ -4,7 +4,7 @@ date: "2026-12-17"
 importance: B
 editorialType: News
 topic: AI
-summary: "Google announced Gemini Decision 2, a model for scoring predefined choices rather than drafting open-ended responses. It accepts text and other inputs such as audio, images and PDFs. Google reports a 13-point gain over its predecessor on the Artificial Analysis Decision Index. That is a benchmark result, not a guarantee of accuracy, calibrated confidence or latency on a team’s own routing and evaluation cases."
+summary: "Gemini Decision 2 scores a fixed list of choices rather than writing a free-form reply. It can take inputs such as text, audio, images and PDFs, which could be useful for routing tickets or deciding when to ask for a human review. Google reports a 13-point gain over its predecessor on the Artificial Analysis Decision Index. That doesn't tell you how confident, fast or accurate it will be on your own cases."
 seoDescription: "Google announced Gemini Decision 2, a model for scoring predefined choices rather than drafting open-ended responses."
 evidence: "Google’s announcement reports supported modalities and a named benchmark comparison."
 source:

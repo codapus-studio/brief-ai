@@ -4,7 +4,7 @@ date: "2026-12-21"
 importance: "C"
 editorialType: "Engineering"
 topic: "AI"
-summary: "IBM Research reports improving its CUGA agent on VAKRA by changing how it calls tools, narrows the tool list and formats final answers. On multistep tasks, CUGA scored 52.8% versus 27.9% for a reference agent using the same model. On the policy-constrained slice, CUGA still succeeded only 33.4% of the time."
+summary: "IBM Research changed how its CUGA agent shortlists tools, calls them and formats the reply without changing the model. In its VAKRA benchmark, it scored 52.8% on multistep tasks versus 27.9% for a reference agent using the same model. It still succeeded only 33.4% of the time on tasks with policy constraints. The result is a good reason to test your agent's setup before paying for a bigger model."
 seoDescription: "IBM Research compares tool selection, function calling and answer formatting in CUGA, with same-model results and benchmark limitations."
 evidence: "Engineering reading from 1 December 2026; author-reported VAKRA benchmark results, not production measurements."
 source:

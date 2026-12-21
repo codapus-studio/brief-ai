@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "Mistral’s Clipstral maps multilingual text, images and clips into a shared numerical space so a text query can retrieve media without searching captions alone. The released weights make it possible to benchmark in your own environment. The practical decision is whether one common index improves recall enough to justify re-embedding and storage costs. Mistral’s reported comparisons do not substitute for testing your own media and languages."
+summary: "Clipstral lets a text query find images and video using what is in the media, not just its captions. Mistral released the weights, so you can test it on the screenshots, clips and languages you actually have. I'd compare it with a caption-only search and count how often the right item appears in the first few results. That tells you more about whether to rebuild the index than the vendor's benchmark alone."
 seoDescription: "Mistral’s Clipstral embeds multilingual text, images and clips in the same space so text queries can retrieve media directly."
 evidence: "Archive reading · Model release with vendor-reported benchmark results."
 source:

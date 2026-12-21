@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "A multimodal request has work to do before it reaches the language model. The vLLM team describes splitting media encoding, prompt processing and response generation, including a downstream path that uses remote embeddings and layout metadata instead of preprocessing the media again. Separate pools can help when image or video demand moves independently, but introduce network, routing and cache dependencies that a single-process service does not have."
+summary: "In a multimodal request, images or video need processing before the language model can start answering. The vLLM team describes splitting media encoding, prompt processing and generation into stages that can scale separately. A remote encoder can send embeddings and layout information downstream so the next worker doesn’t repeat the same preprocessing. Before adding another pool, measure encoder queues and transfer time as image traffic rises; the network may change where the bottleneck sits."
 seoDescription: "A multimodal request has work to do before it reaches the language model."
 evidence: "Archive reading · vLLM community implementation write-up."
 source:

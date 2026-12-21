@@ -4,7 +4,7 @@ date: "2026-12-16"
 importance: C
 editorialType: News
 topic: AI
-summary: "Braintrust opened a public preview that puts call audio, transcripts and tool calls in a single trace and supports tests with simulated callers. A transcript can conceal a long silence or interruption, and a spoken booking confirmation does not prove a record was created. Those are separable checks even if you use another evaluation tool."
+summary: "Braintrust's public preview puts a voice call's audio, transcript and tool activity together and can run tests with simulated callers. Read the transcript alone and you might miss who interrupted or how long the caller waited. The other check is whether the booking the agent read out actually exists. The preview gives you ways to investigate both; the announcement doesn't establish how realistic the simulator is."
 seoDescription: "Braintrust opened a public preview that puts call audio, transcripts and tool calls in a single trace and supports tests with simulated callers."
 evidence: "Braintrust’s announcement describes preview features and examples; it does not validate simulator fidelity or show measured quality gains."
 source:

@@ -4,7 +4,7 @@ date: "2026-12-11"
 importance: "B"
 editorialType: "Research"
 topic: "AI"
-summary: "Cooperation Bench grades agents on work that depends on colleagues, not just on successful tool calls. The simulated property-management setting includes 75 tasks; the top evaluated model cleared 38.7% in all three attempts, a stricter standard than passing once. Not asking the person with needed information was the most common of three failure categories in 69 tasks. This is a useful evaluation design for approval and handoff workflows, not a measured failure rate for real offices."
+summary: "Cooperation Bench asks whether a workplace agent gets the information it needs, waits for a decision and tells people what happened. On 75 tasks in a simulated property-management company, the top evaluated model cleared 38.7% in all three attempts, a tougher bar than passing once. In the analysis of 69 tasks, not asking the person with the needed information was the most common of three failure categories. That’s useful for designing handoff tests, not a failure rate for real offices."
 seoDescription: "Cooperation Bench tests whether workplace agents request missing information, wait for decisions and notify others, with three runs per task."
 evidence: "Preprint and controlled benchmark in a simulated company"
 source:

@@ -4,7 +4,7 @@ date: "2026-12-07"
 importance: A
 editorialType: Research
 topic: AI
-summary: "Wu and colleagues built an inference engine that separates replaceable serving logic from resident GPU state. In their single-GPU Qwen3.8 test, selected code and configuration updates committed in 1.00–2.22 seconds; reloading model weights from disk still took 26.6 seconds in the same setup. The useful idea is to define which state is safe to keep and verify a clean start separately, so a warm rollback cannot hide an initialization bug. These are preprint measurements on the authors’ engine, not evidence that a production vLLM fleet can be upgraded without disruption."
+summary: "RSInfer keeps GPU state resident while selected serving code and configuration change. In the authors' single-GPU Qwen3.8 test, those updates took 1.00–2.22 seconds, while loading weights from disk took 26.6 seconds in the same setup. I'd test rollback with both a warm worker and a clean start, because retained state can hide a startup bug. This is a research prototype measurement, not a live-upgrade claim for vLLM."
 seoDescription: "RSInfer separates reloadable inference logic from GPU state and measures code updates, weight reloads and clean-start verification."
 evidence: "Research preprint · Submitted 3 December 2026; prototype evaluated on one to four GPUs."
 source:

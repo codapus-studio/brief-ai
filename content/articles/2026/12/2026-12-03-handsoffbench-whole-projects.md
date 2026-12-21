@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Research
 topic: AI
-summary: "HandsOffBench uses 32 simulated projects with dependencies across many apps and services. No tested configuration completed an entire project, and the same subtasks were harder in sequence than in isolation. For engineering teams, the warning is that individual tool tests cannot prove a workflow survives bad intermediate state. The result is a benchmark finding, not a universal limit on real deployments."
+summary: "The agents in HandsOffBench could pass individual tasks and still fail to finish the project. None of the tested configurations completed any of the 32 simulated projects, and tasks were harder when the next step depended on the previous one. I'd add one end-to-end test that gives the agent a bad intermediate result and checks whether it notices before marking the work done. The benchmark doesn't establish a limit for real deployments."
 seoDescription: "HandsOffBench uses 32 simulated projects with dependencies across many apps and services."
 evidence: "Research preprint posted 1 December; simulated environments."
 source:

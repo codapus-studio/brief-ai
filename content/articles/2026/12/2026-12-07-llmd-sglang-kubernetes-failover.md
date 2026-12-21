@@ -4,7 +4,7 @@ date: "2026-12-07"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "The llm-d and SGLang teams describe using the same Kubernetes orchestration and routing layer for SGLang and vLLM. Their benchmark also shows how shared storage can recover cached context after a prefill replica fails. In the tested H200 setup, the authors report a shorter recovery time to first token for a cold replica using shared storage. This measures a particular model, trace and storage configuration, not a portable result for every cluster."
+summary: "With llm-d, teams can use SGLang or vLLM under the same Kubernetes routing and orchestration layer. The project's H200 benchmark shows one way to restore cached context on a cold replica using shared storage. Median time to the first token dropped from 38.8 to 16.8 seconds in that recovery case. I'd also count failed and delayed requests during failover, since the result comes from one model, traffic trace and storage setup."
 seoDescription: "llm-d brings SGLang under its Kubernetes routing layer and tests restoring cached context after a prefill replica fails."
 evidence: "Engineering reading · Originally published 23 November 2026; project-run H200 benchmarks."
 source:

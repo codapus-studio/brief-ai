@@ -4,7 +4,7 @@ date: "2026-12-04"
 importance: A
 editorialType: News
 topic: AI
-summary: "AWS’s December AgentCore notes describe a preview that lets tool-access policies distinguish agent workloads even when they share an IAM role. If the calling session carries origin identity, the policy can check the original subject and issuer in addition to the role. That gives platform teams a way to make exceptions by workload rather than cloning roles for every agent. It does not mean every invocation carries that identity or that the attribute is available outside the documented preview path. Missing identity should be an explicit test case, not an assumed impossibility."
+summary: "Two agents can share an IAM role without being granted exactly the same tool access. In the AgentCore preview, a policy can also check the original subject and issuer if the calling session carries that identity. I'd test two agents using one role, then try a session where the original identity is missing to see what the policy does. The preview doesn't mean the attribute is present for every kind of invocation."
 seoDescription: "AWS’s December AgentCore notes describe a preview that lets tool-access policies distinguish agent workloads even when they share an IAM role."
 evidence: "Release notes · December 2026; workload identity policy matching is in preview."
 source:

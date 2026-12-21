@@ -4,7 +4,7 @@ date: "2026-12-11"
 importance: "B"
 editorialType: "News"
 topic: "AI"
-summary: "Thinking Machines opened a public beta for serving eligible fine-tuned Tinker models on dedicated managed capacity. A deployment identifies the base model and the exact sampler checkpoint, and a checkpoint from an active training session is tested through a separate interface. That boundary gives platform teams a useful release pattern: test the artifact where it will actually serve, rather than treating a passing training-side test as production readiness. The published 99.9% uptime target is not a measurement or guarantee."
+summary: "Thinking Machines opened a public beta for serving eligible fine-tuned Tinker models on dedicated managed capacity. You choose the base model and exact sampler checkpoint for a deployment. An active training checkpoint is tested through a different interface, so a passing training-side test doesn’t tell you how the deployed model behaves. The stated 99.9% uptime target isn’t a measurement or a guarantee."
 seoDescription: "Tinker Serving opens a public beta for managing inference from eligible completed LoRA checkpoints, with a separate testing path during training."
 evidence: "Vendor release and serving documentation"
 source:

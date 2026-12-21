@@ -4,7 +4,7 @@ date: "2026-12-08"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Telia describes a production system where teams own their agents and expose them through separate gateways. An orchestrator connects the agents, but the user’s identity is verified at each hop and a live catalogue write waits for human approval enforced in code. The design is useful for platform teams that want to share agent infrastructure without pooling permissions. It is a co-authored AWS customer case study, not a general benchmark for the approach."
+summary: "Telia lets different teams own their agents and expose them through separate gateways. An orchestrator connects them, but each hop still checks the user’s identity, and a live catalogue write needs human approval enforced in code. The useful idea is to share the infrastructure without giving every agent the same permissions. This is a case study from Telia and AWS, not an independent benchmark."
 seoDescription: "Telia’s AgentCore case study shows how per-team gateways, Entra ID and human approval protect writes in a federated agent system."
 evidence: "First-hand Telia and AWS engineering case study, 7 December 2026; not an independent outcome evaluation."
 source:

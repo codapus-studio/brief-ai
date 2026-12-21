@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Red Hat’s comparison starts with the useful split between prefill, when a model processes input, and decode, when it generates a response. It connects those phases to how vLLM and SGLang organise cache memory and repeated prefixes. For a platform team, that makes the question less about which server wins overall and more about what the team’s workload repeats, how much it generates and which latency matters."
+summary: "Red Hat compares vLLM and SGLang by looking at two different jobs: reading the prompt before the answer starts and generating the output after that. Long prompts, repeated conversation history and long answers each put different pressure on the server. Try those traffic patterns on the same hardware and measure both time to first token and generation speed. The comparison explains what to look for; it doesn't name a winner for every workload."
 seoDescription: "Red Hat’s comparison starts with the useful split between prefill, when a model processes input, and decode, when it generates a response."
 evidence: "Archive reading · Red Hat technical comparison, not a neutral benchmark."
 source:

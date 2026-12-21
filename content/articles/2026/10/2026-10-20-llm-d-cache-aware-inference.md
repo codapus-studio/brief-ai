@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: A
 editorialType: News
 topic: AI
-summary: "The llm-d 1.0 launch describes a Kubernetes serving stack that routes repeated prompt prefixes towards replicas that already hold their attention state. It combines cache-aware routing, tiered storage for that state, and controls for competing traffic. A practical reason to care: bursty batch agents can otherwise make interactive users wait for work they did not cause. Google showed these features on its own infrastructure, so the part to borrow is the measurement plan, not an assumption that the same gains will hold on your models and hardware."
+summary: "Routing every request to the next available replica can make a server reread the same conversation history. The llm-d 1.0 launch shows how its Kubernetes stack can route repeat prompts to workers that already have that state, store it at different tiers and manage competing traffic. Put interactive requests alongside a burst of batch jobs to see whether it helps your users. Google’s demo isn’t a promise of the same gains on your hardware."
 seoDescription: "The llm-d 1.0 launch describes a Kubernetes serving stack that routes repeated prompt prefixes towards replicas that already hold their attention state."
 evidence: "Archive reading · Release announcement and vendor demonstration, not an independent benchmark."
 source:

@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Hugging Face’s curriculum explains how agent post-training differs from tuning models on isolated answers. A useful trace includes the call, the tool result and the decision that follows it, so the training examples and scores must describe a sequence. The lessons contrast imitation, distillation and reinforcement learning. They are a learning path with examples rather than a prescription for which method works on a given production system."
+summary: "In the Hugging Face curriculum, an agent’s training example is a sequence, not just a question and answer. You need to see the tool call, what came back and what the agent decided to do with it. The lessons compare imitation, distillation and reinforcement learning with examples. Before choosing one, label a few traces by hand and see whether the next action is justified by the tool result."
 seoDescription: "Hugging Face’s curriculum explains how agent post-training differs from tuning models on isolated answers."
 evidence: "Archive reading · Hands-on curriculum from Hugging Face."
 source:

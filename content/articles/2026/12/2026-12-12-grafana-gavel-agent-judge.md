@@ -4,7 +4,7 @@ date: "2026-12-12"
 importance: B
 editorialType: News
 topic: AI
-summary: "Grafana released downloadable Flash and Nano variants of Gavel-1, a model family that grades whether an agent did what it was asked to do. The largest sibling remains in private preview in Grafana Cloud. Teams can try the smaller weights on their own labelled traces, but the vendor’s internal benchmark does not establish how the released variants will perform on a different application."
+summary: "Grafana released downloadable Flash and Nano versions of Gavel-1, which grades whether an agent did the job it was given. The full model remains in private preview in Grafana Cloud. Try the downloadable models on your own labelled traces, especially where a task depends on a tool action the judge needs to verify. Grafana’s internal results don’t tell you how those versions will perform on your application."
 seoDescription: "Grafana releases smaller downloadable models for scoring agent sessions. Use labelled traces to test verdicts and catch missing evidence."
 evidence: "Open weights for Flash and Nano; full model in private preview. Benchmark figures are vendor-reported."
 source:

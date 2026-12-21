@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "The Kubernetes community explains why AI Conformance moved into SIG Architecture and how its requirements work alongside other groups, including the people building device management. The programme gives platform buyers a common vocabulary for supported AI workload capabilities. It is not a comparison of accelerator throughput, operating cost or uptime. For a team comparing clusters, conformance is a useful baseline before testing where its actual models and scheduling requirements diverge."
+summary: "Kubernetes AI Conformance now sits in SIG Architecture, alongside work that defines what platforms should support for AI workloads. The community interview explains how that fits with device management and gives teams a shared way to ask what a cluster can do. Treat conformance as a starting point for comparing clusters. It won’t tell you how fast your model runs, what it costs or how the cluster behaves under your traffic."
 seoDescription: "The Kubernetes community explains why AI Conformance moved into SIG Architecture and how its requirements fit the wider project."
 evidence: "Archive reading · Kubernetes community interview."
 source:

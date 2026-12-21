@@ -4,7 +4,7 @@ date: "2026-12-17"
 importance: C
 editorialType: Research
 topic: AI
-summary: "IBM researchers varied one property of synthetic tabular data at a time to see where a pretrained tabular model struggled. One weakness appeared when the chance that a value was missing depended on the value itself. In their controlled setting, removing that dependence removed the observed gap even at a high missingness rate. This does not mean that real missing data are harmless, or that the same adaptation will help every dataset."
+summary: "IBM researchers found that knowing how many cells are blank doesn't tell you why a tabular model struggles. In their synthetic tests, performance suffered when the chance that a value was missing depended on the value itself. Removing that dependence removed the observed gap even with a lot of blanks. The useful test on your own data is to vary which rows go missing, not just how many."
 seoDescription: "IBM researchers varied one property of synthetic tabular data at a time to see where a pretrained tabular model struggled."
 evidence: "Author-written explanation of NeurIPS 2026 work and controlled tests on synthetic tables."
 source:

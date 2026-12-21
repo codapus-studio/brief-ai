@@ -4,7 +4,7 @@ date: "2026-12-05"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Google’s GKE guide shows how to load safetensors weights from Cloud Storage using Run:ai Model Streamer and vLLM. This addresses a different delay from slow token generation: a new replica needs its weights available before it can serve traffic. It is a useful reference for measuring whether a startup bottleneck sits in storage, host memory or accelerator initialization. The guide describes a particular deployment path, not a portable performance guarantee for your storage or hardware."
+summary: "A new inference replica can't take traffic until it has loaded its model weights. Google's GKE guide shows one way to stream them from Cloud Storage into vLLM rather than treating startup time as part of token generation. I'd track Pod creation to readiness, peak host memory and first-token latency as separate numbers. A good result with one replica wouldn't tell you how the storage and network behave when a whole fleet starts together."
 seoDescription: "Google’s GKE guide shows how to stream vLLM model weights from Cloud Storage and measure cold starts separately from inference latency."
 evidence: "Engineering reading · Google’s June TPU integration; published GKE implementation guide."
 source:

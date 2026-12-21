@@ -4,7 +4,7 @@ date: "2026-12-14"
 importance: A
 editorialType: News
 topic: AI
-summary: "OpenAI released GPT-6.3 Astra on 11 December and separately introduced persistent reasoning in beta in the Responses API. Instead of choosing a fixed reasoning effort, an application can give the model a goal and a deadline of up to 24 hours for a turn. That makes long-running investigation possible without making the model a durable workflow engine. Applications still need to decide how to resume, budget, cancel and validate the job, and which actions require approval. A longer deadline does not guarantee a better answer or successful completion."
+summary: "OpenAI released GPT-6.3 Astra on 11 December and separately introduced persistent reasoning in beta in the Responses API. Instead of setting a fixed reasoning effort, an app can give the model a goal and up to 24 hours for a turn. A longer deadline can make room for more investigation, but it doesn’t guarantee a better answer or make the model a durable workflow engine. Keep recovery, cancellation, budgets, approval and checks on the result in your own workflow."
 seoDescription: "OpenAI released GPT-6.3 Astra on 11 December and separately introduced persistent reasoning in beta in the Responses API."
 evidence: "First-party model release and API beta announcement; no independent quality or reliability claim."
 source:

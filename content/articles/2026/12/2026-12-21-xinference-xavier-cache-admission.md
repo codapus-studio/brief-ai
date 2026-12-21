@@ -4,7 +4,7 @@ date: "2026-12-21"
 importance: "B"
 editorialType: "News"
 topic: "AI"
-summary: "Xinference 5.1 extends cache sharing and the handoff between prompt processing and generation across supported multi-GPU configurations. Its vLLM scheduler can consider how much of a prompt still needs processing and how busy a replica is. The release also exposes queue and cache signals to help operators tell whether a slow first token came from waiting or recomputing context. These are release capabilities, not measured gains for every backend."
+summary: "Xinference 5.1 can use both replica load and the amount of uncached prompt work when scheduling vLLM requests. Two replicas can have the same queue size but very different work left if one already has the prompt prefix cached. The release adds queue and cache signals to help tell those cases apart and extends cache sharing in supported multi-GPU setups. The release notes don't show a measured gain for every backend."
 seoDescription: "Xinference 5.1 adds cache-aware admission and diagnostics for supported deployments, including waiting requests and vLLM cache utilization."
 evidence: "20 December 2026 tagged release and linked implementation changes; no independent performance results."
 source:

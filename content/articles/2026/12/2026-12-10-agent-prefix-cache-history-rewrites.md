@@ -4,7 +4,7 @@ date: "2026-12-10"
 importance: "B"
 editorialType: "Research"
 topic: "AI"
-summary: "A preprint by Abhishek Malvankar and Paul Castro separates two reasons for cache misses in agent serving: the old state was evicted, or the next prompt changed earlier tokens. The authors report 40% less prompt processing per call with their history stabilizer across 100 live SWE-bench tasks, with no measurable change in task success in that experiment. This is not a measured 40% response-time improvement. Before buying cache capacity, the paper gives operators a reason to check whether their harness is sending stable prefixes at all."
+summary: "An agent can miss its prompt cache for two reasons: the old state was removed, or the new prompt changed tokens near the start. In a preprint covering 100 live SWE-bench tasks, keeping the history stable cut prompt processing per call by 40%, with no measurable change in task success. That isn’t a 40% improvement in response time. Before buying more memory, check whether your harness is sending prefixes the model can reuse."
 seoDescription: "A serving study separates KV eviction from agent prompt rewrites and tests whether stabilizing history reduces repeated prefill."
 evidence: "Preprint, public trace replays and a live SWE-bench experiment"
 source:

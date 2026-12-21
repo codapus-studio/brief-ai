@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "GitHub introduced reusable workflows with stages, checks and pauses in Copilot CLI and the Copilot app. One example runs release checks, asks an agent to diagnose failures and then waits for a human review. The benefit is not merely repeating a prompt: it is making the boundary between deterministic work and model judgment visible. The release note describes the feature, not a guarantee of correct or safe execution."
+summary: "GitHub added reusable workflows to Copilot CLI and the Copilot app. One example runs release checks, sends failures to the agent for investigation and then pauses for a human review. The part worth copying is the separation: a check produces a result, the agent can explain it, and a person still decides what happens next. The changelog shows what the feature supports, not that every workflow will run safely."
 seoDescription: "GitHub introduced reusable workflows with stages, checks and pauses in Copilot CLI and the Copilot app."
 evidence: "Archive reading · GitHub product changelog."
 source:

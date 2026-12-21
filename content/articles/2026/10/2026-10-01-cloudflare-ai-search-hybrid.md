@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "Cloudflare made AI Search generally available with hybrid search as the default for new instances. Combining full-text matching with semantic retrieval gives exact identifiers and loosely phrased queries different routes into the candidate set. The default does not establish that the mix improves relevance on a particular document collection. Engineers still need to measure which documents come back and whether downstream answers cite the right passage."
+summary: "Cloudflare made AI Search generally available and turned on hybrid retrieval by default for new instances. Text matching can find an exact incident code, while semantic search can find a passage that describes the same problem in different words. Test both against questions from your own documents before assuming the combination is better. A good test checks which passages come back and whether the answer cites the right one."
 seoDescription: "Cloudflare made AI Search generally available with hybrid search as the default for new instances."
 evidence: "Archive reading · Cloudflare launch announcement."
 source:

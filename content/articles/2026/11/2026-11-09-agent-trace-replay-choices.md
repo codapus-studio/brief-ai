@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "The llm-d team points out why a loop of synthetic prompts is a poor proxy for agent traffic: it can miss repeated context, tool delays and simultaneous sessions. Their guide pairs trace datasets with replay tools and asks which details must survive the recording. It is not a single benchmark result. It is a useful way to determine whether your test can answer a capacity, latency or regression question at all."
+summary: "A loop of independent prompts won’t show how real agents reuse the same history, wait on tools or overlap with other sessions. The llm-d guide compares trace datasets and replay tools so you can choose what your test needs to preserve. To see the difference, replay the same sessions in order and shuffled, then compare cache hits and first-token latency. The guide helps you build a test; it isn’t a benchmark result by itself."
 seoDescription: "llm-d explains why realistic agent load tests need timing, repeated context and concurrent sessions, not just synthetic prompts."
 evidence: "Archive reading · Technical guide to trace datasets and replay tools."
 source:

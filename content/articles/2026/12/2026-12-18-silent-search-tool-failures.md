@@ -4,7 +4,7 @@ date: "2026-12-18"
 importance: C
 editorialType: Research
 topic: "AI"
-summary: "Adnan Malkani varied what a search tool returned while keeping each question fixed in a preprint on agent reliability. When normal-looking results omitted the reference evidence, the configurations still answered in 33.9% of those runs; 78% of those answers were wrong by the primary grading rule. These results concern one question-answering benchmark, not a general failure rate for deployed agents."
+summary: "A search can look successful and still leave out the one record the agent needs. In Adnan Malkani's preprint, the tested configurations still gave an answer in 33.9% of runs where normal-looking search results omitted the reference evidence. Of those answers, 78% were wrong by the study's main grading rule. That's one benchmark, but it's a good reason to test for missing evidence separately from obvious tool errors."
 seoDescription: "A controlled preprint compares visible search errors with plausible results that omit the evidence needed to answer."
 evidence: "Preprint submitted 16 December: 7,199 episodes across six search conditions, 150 HotpotQA questions and eight configurations."
 source:

@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Microsoft and Hugging Face used executable final database checks rather than a model’s completion claim to reward an agent. The experiment then used that signal in post-training outside the benchmark itself and reported improved task completion for the tested model. For platform teams, the primitive is familiar: verify a state transition, not the log message announcing it. A correct final row is evidence for one invariant, not proof that all side effects or policies were handled correctly."
+summary: "Microsoft and Hugging Face checked whether an agent left a database in the expected state instead of asking a model whether the job looked complete. They reused that check as a post-training reward and reported better task completion for the model they tested. The same idea works in a release test: inspect what actually changed. Don’t stop at the required row; check that records outside the task stayed untouched."
 seoDescription: "Microsoft and Hugging Face used executable final database checks rather than a model’s completion claim to reward an agent."
 evidence: "Archive reading · Joint engineering experiment; task-specific benchmark."
 source:

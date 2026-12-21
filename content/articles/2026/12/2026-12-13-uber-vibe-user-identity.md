@@ -4,7 +4,7 @@ date: "2026-12-13"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Uber’s Vibe lets employees build internal apps with an agent, but the apps do not get credentials to company data. Calls to internal services go through Uber’s MCP gateway with the current user’s verified identity, and the service still decides what that user may see. Uber reports more than 30,000 apps created and 7,500 used weekly. Those counts describe uptake, not the security or productivity impact of the design."
+summary: "Uber’s Vibe lets employees make internal apps with an agent without giving the apps credentials for company data. Calls go through Uber’s MCP gateway using the current user’s verified identity, and each service still decides what that user can access. Uber says people created more than 30,000 apps and used more than 7,500 weekly. That shows uptake, not whether the design improved security or productivity."
 seoDescription: "Uber’s internal app platform keeps data access tied to the caller. AI Brief explains the engineering implications and limits."
 evidence: "First-hand Uber engineering account, 10 December; adoption counts are company-reported."
 source:

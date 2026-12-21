@@ -4,7 +4,7 @@ date: "2026-12-14"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "KServe v0.21 lets operators define KEDA triggers directly for an LLMInferenceService without going through the Workload Variant Autoscaler. It also permits an idle replica count of zero in both paths. This makes the choice of metric part of the rollout. A measured empty queue, an unavailable metric and the first request after a cold start are three separate cases to test."
+summary: "KServe v0.21 lets you put KEDA triggers directly on an LLMInferenceService or keep using the Workload Variant Autoscaler. Either path can scale idle replicas to zero. Test a queue that really is empty, a metric that isn’t available and the first request after a cold start as separate cases. The release documents the settings, not how long a particular service will take to wake up."
 seoDescription: "KServe v0.21 lets operators define KEDA triggers directly for an LLMInferenceService without going through the Workload Variant Autoscaler."
 evidence: "Dated engineering reading, 4 November; configuration documented by the project, not a cold-start benchmark."
 source:

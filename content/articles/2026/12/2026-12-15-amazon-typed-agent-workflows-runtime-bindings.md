@@ -4,7 +4,7 @@ date: "2026-12-15"
 importance: B
 editorialType: Research
 topic: AI
-summary: "Amazon researchers describe a typed dataflow graph for agent workflows that can run locally for streaming, on AWS SWF for durable background jobs, or on Apache Flink for batch processing. The graph describes the work; each runtime binding chooses how to execute inference. Across five tested orchestration patterns the authors found no systematic output-quality preference among bindings. That does not establish equivalent timing, failure recovery or side effects across runtimes."
+summary: "Amazon tried running the same typed agent workflow in three places: locally for streaming, on AWS SWF for background jobs that need to survive interruptions, and on Apache Flink for batch work. The workflow describes what each step takes in and returns; the runtime decides how to execute it. Across five patterns, no runtime consistently gave better answers. That tells us little about response times, recovery after a failure, or whether a retry repeats an action."
 seoDescription: "Amazon runs typed agent workflows across streaming, durable and batch runtimes. See the engineering implications and limits."
 evidence: "Dated conference research reading; the authors evaluated five workflow patterns in their own system."
 source:

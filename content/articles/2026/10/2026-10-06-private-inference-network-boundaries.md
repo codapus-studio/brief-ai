@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Google Cloud lays out two reference architectures for exposing multiple inference backends behind a stable private entry point, including one for GKE. The useful distinction is between the consumer access boundary and the backend that actually serves the model. That distinction lets a platform team change its model deployment while preserving the address and policy surface clients depend on. Cloud-specific networking components are examples, not mandatory ingredients."
+summary: "Google Cloud shows two ways to put a stable private endpoint in front of several inference backends, including one built for GKE. The important choice is where clients connect and where you apply access policy. If that boundary stays stable, you can swap a model backend without asking every caller to change its endpoint. The Google Cloud components are examples, not requirements for another platform."
 seoDescription: "Google Cloud lays out two reference architectures for exposing multiple inference backends behind a stable private entry point, including one for GKE."
 evidence: "Archive reading · Google Cloud reference architectures, not independent benchmarks."
 source:

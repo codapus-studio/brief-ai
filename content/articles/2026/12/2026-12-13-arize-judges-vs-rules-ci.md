@@ -4,7 +4,7 @@ date: "2026-12-13"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "Arize compared rule-based checks, a model reviewer and a hybrid approach on 144 synthetic documentation pull requests. The model reviewer caught more defects but also blocked more clean changes; the hybrid scored best on overall accuracy with added latency and variability. The experiment is useful for designing a gate, not evidence that the same thresholds or trade-offs apply to production repositories."
+summary: "Arize tried rules, a model reviewer and a combination of the two on 144 synthetic documentation pull requests. The model caught more defects but also blocked more clean changes. The combination was most accurate overall, with extra latency and more variation in results. Use the experiment to choose what to measure on your own repository, not to copy its thresholds into production."
 seoDescription: "Arize compares rules and model judges on pull-request gates. AI Brief explains the engineering implications and limits."
 evidence: "Dated engineering reading, 7 December publisher date; synthetic changes in a documentation repository."
 source:

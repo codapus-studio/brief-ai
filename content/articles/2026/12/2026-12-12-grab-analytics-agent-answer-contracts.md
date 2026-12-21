@@ -4,7 +4,7 @@ date: "2026-12-12"
 importance: B
 editorialType: Engineering
 topic: AI
-summary: "Grab has analysts define expected answers and the data sources that should support them, then routes failed evaluations to the people who own each metric. In a small comparison using the same model and 12 questions, a change reduced median token use by 28% without changing the number of cases passed. That is a useful controlled check, not a measure of how reliably the agent handles all analytics questions."
+summary: "Grab’s analysts define both the expected answer and the source that should back it up. Failed checks go to the owners of the relevant metrics. In a small comparison using the same model and 12 questions, a change cut median token use by 28% without changing how many cases passed. That’s a result for those questions, not evidence that the agent gets every analytics query right."
 seoDescription: "Grab pares analytics-agent token use in a small fixed replay. Learn how to build evaluation cases with expected answers and sources."
 evidence: "First-hand engineering case study, 9 December; one run per version on the 12-case comparison."
 source:

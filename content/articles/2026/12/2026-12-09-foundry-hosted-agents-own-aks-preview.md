@@ -4,7 +4,7 @@ date: "2026-12-09"
 importance: A
 editorialType: News
 topic: AI
-summary: "Microsoft opened public preview for running Foundry hosted agents on customer-managed AKS. Foundry still handles deployment and authenticated invocation, while the platform team operates the cluster, network and dedicated node pool where agent sessions run. That split lets teams bring existing network controls and capacity planning to agent hosting without replacing the Foundry API. It is not a self-hosted control plane, and the preview requires container images rather than source deployments, with no support for memory snapshots."
+summary: "Microsoft opened a public preview that runs Foundry hosted agents on AKS clusters you manage. Foundry still handles deployment and authenticated calls; your team looks after the cluster, network and dedicated node pool where sessions run. You keep the Foundry API, but you don’t get a self-hosted control plane. The preview needs container images rather than source deployments and doesn’t support memory snapshots."
 seoDescription: "Azure Foundry now previews hosted agent sessions on customer-managed AKS. See who owns deployment, networking, isolation and capacity."
 evidence: "Microsoft Foundry announcement, 7 December 2026; public preview, not GA."
 source:

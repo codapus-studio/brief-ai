@@ -4,7 +4,7 @@ date: "2026-12-15"
 importance: B
 editorialType: Research
 topic: AI
-summary: "IBM Research trained models to turn a request into an executable program rather than immediately returning an answer. The program can break the task into steps and check some constraints as it runs, making it easier to locate which requirement failed. The team reports gains on selected instruction-following benchmarks. Passing checks only proves the checks passed; it does not establish that the generated program captured every requirement or that its answer is grounded."
+summary: "IBM Research trained models to write a program for a request before giving an answer. The program can split the work into steps and check requirements as it goes, so you have somewhere to look when a result fails. IBM saw gains on selected instruction-following benchmarks. But a program can pass all its checks and still be wrong if it left out a requirement in the first place."
 seoDescription: "IBM Research turns some inference requests into checkable programs. See the engineering implications and limits."
 evidence: "First-party research write-up, 14 December; reported benchmark results are not production guarantees."
 source:

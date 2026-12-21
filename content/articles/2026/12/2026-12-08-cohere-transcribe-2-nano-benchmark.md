@@ -4,7 +4,7 @@ date: "2026-12-08"
 importance: B
 editorialType: News
 topic: AI
-summary: "Cohere released two open-weight speech recognition models on 7 December. Nano scored 5.22% word error rate on the seven-dataset English benchmark reported by Cohere, versus 4.39% for the larger model. The gap was wider on one benchmark where speakers switch languages mid-sentence: 14.91% versus 7.05%. That makes Nano worth testing for resource-constrained transcription, but the vendor results are not a substitute for testing the languages, accents and audio lengths your service sees."
+summary: "Cohere released two models for turning speech into text. On its seven-dataset English benchmark, Nano had a 5.22% word error rate, compared with 4.39% for the larger model. On one test where speakers switched languages mid-sentence, that gap grew to 14.91% versus 7.05%. Those are Cohere’s results, so try your own mix of languages, accents and clip lengths before choosing the smaller model."
 seoDescription: "Cohere Transcribe 2 Nano offers a smaller speech model. Compare English and mixed-language error rates before choosing a deployment."
 evidence: "Cohere’s release and model cards; reported scores are from the vendor’s evaluation setup."
 source:

@@ -5,7 +5,7 @@ published: "2026-12-03"
 importance: B
 editorialType: News
 topic: AI
-summary: "Cloudflare’s Clairic preview takes a schema and returns one typed value per requested field instead of generating an arbitrary response string. That is relevant to pipeline engineers who need dates, amounts and other machine-consumable values to fit a contract. Type validity is only the first check: a well-typed amount can still refer to the wrong field, or be an inference where the pipeline required a value explicitly present in the source."
+summary: "Cloudflare’s Clairic preview returns a typed value for each field in a schema instead of writing a free-form reply. That’s convenient when a pipeline expects a date or an amount, but a number in the right format can still be the wrong total. Try a document with multiple plausible totals and another where the field is missing. Give separate scores for format, accuracy and correctly returning no value."
 seoDescription: "Cloudflare’s Clairic preview takes a schema and returns one typed value per requested field instead of generating an arbitrary response string."
 evidence: "Archive reading · Cloudflare hosted preview announcement and vendor comparison."
 source:

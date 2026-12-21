@@ -4,7 +4,7 @@ date: "2026-12-12"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "Dropbox’s Nova platform ties token use on a coding job to what happened in review, including whether the change was accepted and how long review took. That makes it possible to spot cheap agent runs that shift work onto reviewers. The team describes what it can measure, not a controlled estimate of savings."
+summary: "Dropbox’s Nova connects token spend from a coding run to what happens in review, including whether the change is accepted and how long review takes. A run can look cheap on its own and still leave a lot of work for reviewers. The useful number is cost per accepted change, with failed and abandoned runs counted too. Dropbox describes what it can measure, not how much money Nova saves."
 seoDescription: "Dropbox links coding-agent token spend to accepted changes and review time, so lower model cost does not hide extra work for reviewers."
 evidence: "First-hand engineering case study, published 9 December. No causal ROI result reported."
 source:

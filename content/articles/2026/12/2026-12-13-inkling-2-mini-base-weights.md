@@ -4,7 +4,7 @@ date: "2026-12-13"
 importance: B
 editorialType: News
 topic: AI
-summary: "Thinking Machines released the Apache 2.0 weights for Inkling 2 Mini Base on 11 December. Unlike the separately released instruction-tuned checkpoint, the base model is a starting point for teams that want to train and evaluate their own behavior. The practical choice is which checkpoint to deploy for a given workload, not just which one can be loaded by the serving stack. Results for the instruction-tuned version do not automatically carry over to the base model."
+summary: "Thinking Machines published the Inkling 2 Mini Base weights on 11 December under Apache 2.0. The base checkpoint is for teams that want to train and test their own behaviour; it isn’t the separately released instruction-tuned version. Check which checkpoint your deployment actually loads, then test it on the tasks you expect it to do. Results for the instruction-tuned version don’t automatically apply to the base model."
 seoDescription: "Thinking Machines releases Inkling 2 Mini’s base weights. AI Brief explains the engineering implications and limits."
 evidence: "Official model card, 11 December; downloadable weights, not a new independent benchmark."
 source:

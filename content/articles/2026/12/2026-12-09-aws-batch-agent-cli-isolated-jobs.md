@@ -4,7 +4,7 @@ date: "2026-12-09"
 importance: C
 editorialType: Engineering
 topic: AI
-summary: "An AWS engineer shows how to package an existing agent CLI in a container and run one Fargate job per work item through AWS Batch. Each job can produce its own result in object storage, giving teams a way to control parallelism without redesigning the agent. The guide is a reference implementation, not evidence that shared resources or write operations are safe to retry by default."
+summary: "An AWS engineer shows how to put an existing agent CLI in a container and give each work item its own Fargate job through AWS Batch. Jobs can write separate results to object storage, so you can set how much work runs in parallel without changing the agent. The guide shows how to run the jobs. It doesn’t make retries safe if the first job already wrote a result before it stopped."
 seoDescription: "An AWS Batch engineering guide shows how to isolate agent CLI jobs and gives a starting point for testing retries and output handling."
 evidence: "First-hand AWS implementation guide, 7 December 2026."
 source:
