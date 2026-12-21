@@ -1,9 +1,10 @@
 ---
 import { withBase } from '../lib/editorial';
 
+const { compact = false } = Astro.props;
 const signupUrl = 'https://buttondown.com/api/emails/embed-subscribe/sotiris.zacharopoulos';
 ---
-<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+<section class:list={["newsletter", { compact }]} id="newsletter" aria-labelledby="newsletter-title">
   <div class="newsletter-intro">
     <p class="newsletter-kicker"><span aria-hidden="true"></span> The Friday email</p>
     <h2 id="newsletter-title">AI Brief Weekly</h2>
@@ -24,7 +25,6 @@ const signupUrl = 'https://buttondown.com/api/emails/embed-subscribe/sotiris.zac
     display: grid;
     gap: clamp(1rem, 3vw, 2rem);
     padding: clamp(1.05rem,3vw,1.9rem);
-    margin-block-start: clamp(1.35rem,3.2vw,2.4rem);
     border: 1px solid var(--line);
     border-inline-start: 4px solid var(--accent);
     background: var(--surface);
@@ -55,6 +55,7 @@ const signupUrl = 'https://buttondown.com/api/emails/embed-subscribe/sotiris.zac
     font-size: .94rem;
     line-height: 1.55;
   }
+  .newsletter-form { container-type: inline-size; }
   .newsletter-form label { display: block; margin-block-end: .36rem; font-size: .88rem; font-weight: 700; }
   .newsletter-input-row { display: grid; gap: .55rem; }
   .newsletter input[type="email"], .newsletter button {
@@ -79,10 +80,15 @@ const signupUrl = 'https://buttondown.com/api/emails/embed-subscribe/sotiris.zac
   .newsletter :is(input, button, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   #newsletter-help { color: var(--sub); font-size: .79rem; line-height: 1.45; margin: .55rem 0 0; }
   #newsletter-help a { text-decoration: underline; text-underline-offset: .15em; }
-  @media (min-width: 29rem) {
+  @container (min-width: 22rem) {
     .newsletter-input-row { grid-template-columns: minmax(0, 1fr) auto; }
   }
-  @media (min-width: 52rem) {
+  @media (min-width: 52rem) and (max-width: 63.999rem) {
     .newsletter { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  }
+  @media (min-width: 64rem) {
+    .newsletter:not(.compact) { grid-template-columns: 1.1fr 1fr; align-items: center; }
+    .newsletter.compact { align-content: start; border-inline-start-width: 1px; border-block-start: 3px solid var(--accent); }
+    .newsletter.compact .newsletter-form { max-inline-size: 35rem; }
   }
 </style>

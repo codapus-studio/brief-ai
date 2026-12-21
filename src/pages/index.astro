@@ -38,30 +38,32 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
       <p class="feature-dek">{story.data.summary}</p>
     </article>)}</div>
   </section>}
-  {guides.length > 0 && <section class="guide-shelf" id="guides" aria-labelledby="guides-title">
-    <div class="guide-shelf-heading">
-      <p class="guide-kicker">AI Engineering</p>
-      <h2 id="guides-title">Practical guides</h2>
-      <p>Worked examples you can take into your own benchmarks and CI checks.</p>
-    </div>
-    <ul class="guide-cards">
-      {guides.map(({entry,data,href}) => {
-        const preview = guidePreviews[entry.id];
-        return <li>
-          <a class:list={["guide-card", { "with-art": preview }]} href={href} aria-labelledby={'guide-card-'+entry.id}>
-            {preview && <img class="guide-card-art" src={withBase('guides/art/'+preview.image)} alt="" width="430" height="255" loading="lazy" decoding="async" />}
-            <div class="guide-card-copy">
-              <p class="guide-kicker">{preview?.topic ?? 'Engineering guide'}</p>
-              <h3 id={'guide-card-'+entry.id}>{data.title}</h3>
-              <p class="guide-card-description">{preview?.description ?? data.summary}</p>
-              <span class="guide-card-cta" aria-hidden="true">Read guide <span>→</span></span>
-            </div>
-          </a>
-        </li>;
-      })}
-    </ul>
-  </section>}
-  <NewsletterSignup />
+  <div class:list={["home-resources", { "with-guides": guides.length > 0 }]}>
+    {guides.length > 0 && <section class="guide-shelf" id="guides" aria-labelledby="guides-title">
+      <div class="guide-shelf-heading">
+        <p class="guide-kicker">AI Engineering</p>
+        <h2 id="guides-title">Practical guides</h2>
+        <p>Worked examples you can take into your own benchmarks and CI checks.</p>
+      </div>
+      <ul class="guide-cards">
+        {guides.map(({entry,data,href}) => {
+          const preview = guidePreviews[entry.id];
+          return <li>
+            <a class:list={["guide-card", { "with-art": preview }]} href={href} aria-labelledby={'guide-card-'+entry.id}>
+              {preview && <img class="guide-card-art" src={withBase('guides/art/'+preview.image)} alt="" width="430" height="255" loading="lazy" decoding="async" />}
+              <div class="guide-card-copy">
+                <p class="guide-kicker">{preview?.topic ?? 'Engineering guide'}</p>
+                <h3 id={'guide-card-'+entry.id}>{data.title}</h3>
+                <p class="guide-card-description">{preview?.description ?? data.summary}</p>
+                <span class="guide-card-cta" aria-hidden="true">Read guide <span>→</span></span>
+              </div>
+            </a>
+          </li>;
+        })}
+      </ul>
+    </section>}
+    <NewsletterSignup compact={guides.length > 0} />
+  </div>
   {types.length > 0 && <section class="topic-section" aria-labelledby="topics">
     <h2 class="section-title" id="topics">Browse by type</h2>
     <div class="topic-list">{types.map(({name,count})=><a href={withBase('articles/?type='+encodeURIComponent(name))}>{name} <span>{count} {count===1?'post':'posts'}</span></a>)}</div>
@@ -115,8 +117,14 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
     text-decoration: underline;
     text-underline-offset: .22em;
   }
+  .home-resources {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.65rem);
+    margin-block-start: clamp(2rem, 4vw, 3.75rem);
+  }
   .guide-shelf {
-    margin-block-start: clamp(2rem,4vw,3.75rem);
+    min-inline-size: 0;
     padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid var(--line);
     border-block-start: 3px solid var(--accent);
@@ -198,6 +206,15 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
     font-size: .84rem;
     font-weight: 700;
     color: var(--accent);
+  }
+  @media (min-width: 64rem) {
+    .home-resources.with-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-resources.with-guides .guide-cards { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+    .home-resources.with-guides .guide-card { align-items: start; padding: .8rem; }
+    .home-resources.with-guides .guide-card.with-art {
+      grid-template-columns: clamp(5.5rem, 8.5vw, 8.5rem) minmax(0, 1fr);
+      align-items: center;
+    }
   }
   @container (min-width: 24rem) {
     .guide-card.with-art { grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); }
