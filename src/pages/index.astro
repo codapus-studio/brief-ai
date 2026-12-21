@@ -8,12 +8,26 @@ import { EDITORIAL_TYPES } from '../lib/classify';
 
 const all = await allArticles();
 const guides = await allGuides();
+const guidePreviews: Record<string, { topic: string; image: string; description: string }> = {
+  'benchmarking-llm-inference': {
+    topic: 'LLM inference',
+    image: 'inference-benchmark.svg',
+    description: 'Compare two deployments on the same traffic. Count answers that are both on time and usable, then work out what each one costs.',
+  },
+  'evaluating-ai-agents': {
+    topic: 'Agent evaluation',
+    image: 'agent-source.svg',
+    description: 'Two sources give the same answer, but only one is trusted. See how to catch the difference in CI and handle incomplete traces.',
+  },
+};
 const featured = all.slice(0, 3);
 const latest = all.slice(featured.length, featured.length + 10);
 const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editorialType===name).length})).filter(x=>x.count);
 ---
 <Paper title={blog.name}>
-  <Masthead name={blog.name} description={blog.description} />
+  <Masthead name={blog.name} description={blog.description}>
+    {guides.length > 0 && <a class="guide-jump" href="#guides">Explore practical guides <span aria-hidden="true">↓</span></a>}
+  </Masthead>
   {featured.length > 0 && <section class="feature-section" aria-labelledby="featured">
     <h2 class="section-title" id="featured">Featured posts</h2>
     <div class="feature-grid">{featured.map((story,i)=>story && <article class="feature">
@@ -23,14 +37,28 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
       <p class="feature-dek">{story.data.summary}</p>
     </article>)}</div>
   </section>}
-  {guides.length > 0 && <section class="reading-section" aria-labelledby="guides">
-    <h2 class="section-title" id="guides">Practical guides</h2>
-    <div class="archive-grid">{guides.map(({data,href}) => <article class="index-entry post-card">
-      <p class="post-meta">Engineering guide</p>
-      <h3><a href={href}>{data.title}</a></h3>
-      <p class="card-summary">{data.summary}</p>
-      <p><a class="read-link" href={href} aria-label={'Read guide: '+data.title}>Read guide →</a></p>
-    </article>)}</div>
+  {guides.length > 0 && <section class="guide-shelf" id="guides" aria-labelledby="guides-title">
+    <div class="guide-shelf-heading">
+      <p class="guide-kicker">AI Engineering</p>
+      <h2 id="guides-title">Practical guides</h2>
+      <p>Worked examples you can take into your own benchmarks and CI checks.</p>
+    </div>
+    <ul class="guide-cards">
+      {guides.map(({entry,data,href}) => {
+        const preview = guidePreviews[entry.id];
+        return <li>
+          <a class:list={["guide-card", { "with-art": preview }]} href={href} aria-labelledby={'guide-card-'+entry.id}>
+            {preview && <img class="guide-card-art" src={withBase('guides/art/'+preview.image)} alt="" width="430" height="255" loading="lazy" decoding="async" />}
+            <div class="guide-card-copy">
+              <p class="guide-kicker">{preview?.topic ?? 'Engineering guide'}</p>
+              <h3 id={'guide-card-'+entry.id}>{data.title}</h3>
+              <p class="guide-card-description">{preview?.description ?? data.summary}</p>
+              <span class="guide-card-cta" aria-hidden="true">Read guide <span>→</span></span>
+            </div>
+          </a>
+        </li>;
+      })}
+    </ul>
   </section>}
   {types.length > 0 && <section class="topic-section" aria-labelledby="topics">
     <h2 class="section-title" id="topics">Browse by type</h2>
@@ -72,3 +100,104 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
     show(0);
   }
 </script>
+
+<style>
+  .guide-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-block-start: .9rem;
+    color: var(--accent);
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  .guide-shelf {
+    margin-block-start: clamp(2rem,4vw,3.75rem);
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-block-start: 3px solid var(--accent);
+    background: color-mix(in srgb, var(--wash) 62%, var(--surface));
+    scroll-margin-block-start: 6rem;
+  }
+  .guide-shelf-heading { margin-block-end: 1.1rem; }
+  .guide-shelf-heading h2 {
+    margin: .25rem 0 .35rem;
+    font-size: clamp(1.55rem, 1.25rem + 1.25vw, 2.25rem);
+    letter-spacing: -.025em;
+    line-height: 1.15;
+  }
+  .guide-shelf-heading > p:last-child {
+    margin: 0;
+    color: var(--sub);
+    font-size: .94rem;
+  }
+  .guide-kicker {
+    margin: 0;
+    color: var(--accent);
+    font: 700 .72rem/1.45 var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .guide-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    gap: .9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .guide-cards li { min-inline-size: 0; container-type: inline-size; }
+  .guide-card {
+    display: grid;
+    align-items: center;
+    gap: .95rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: clamp(.85rem, 1.5vw, 1.15rem);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--surface);
+    text-decoration: none;
+  }
+  .guide-card:hover, .guide-card:focus-visible { border-color: var(--accent); }
+  .guide-card:focus-visible, .guide-jump:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .guide-card:hover h3, .guide-card:focus-visible h3 {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+  .guide-card-art {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 13rem;
+    block-size: auto;
+  }
+  .guide-card-copy { min-inline-size: 0; }
+  .guide-card h3 {
+    margin: .3rem 0 .45rem;
+    font-size: clamp(1.06rem, .96rem + .55vw, 1.42rem);
+    line-height: 1.22;
+    text-wrap: pretty;
+  }
+  .guide-card-description {
+    margin: 0;
+    color: var(--sub);
+    font-size: .9rem;
+    line-height: 1.52;
+  }
+  .guide-card-cta {
+    display: inline-flex;
+    gap: .4rem;
+    margin-block-start: .65rem;
+    font-size: .84rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  @container (min-width: 24rem) {
+    .guide-card.with-art { grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); }
+  }
+</style>
