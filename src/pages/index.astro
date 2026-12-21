@@ -38,7 +38,8 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
       <p class="feature-dek">{story.data.summary}</p>
     </article>)}</div>
   </section>}
-  <div class:list={["home-resources", { "with-guides": guides.length > 0 }]}>
+  <div class="home-resources">
+    <NewsletterSignup />
     {guides.length > 0 && <section class="guide-shelf" id="guides" aria-labelledby="guides-title">
       <div class="guide-shelf-heading">
         <p class="guide-kicker">AI Engineering</p>
@@ -62,7 +63,6 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
         })}
       </ul>
     </section>}
-    <NewsletterSignup compact={guides.length > 0} />
   </div>
   {types.length > 0 && <section class="topic-section" aria-labelledby="topics">
     <h2 class="section-title" id="topics">Browse by type</h2>
@@ -120,7 +120,7 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
   .home-resources {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1rem, 2vw, 1.65rem);
+    gap: clamp(.85rem, 1.15vw, 1.1rem);
     margin-block-start: clamp(2rem, 4vw, 3.75rem);
   }
   .guide-shelf {
@@ -206,15 +206,6 @@ const types = EDITORIAL_TYPES.map(name=>({name,count:all.filter(s=>s.data.editor
     font-size: .84rem;
     font-weight: 700;
     color: var(--accent);
-  }
-  @media (min-width: 64rem) {
-    .home-resources.with-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .home-resources.with-guides .guide-cards { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
-    .home-resources.with-guides .guide-card { align-items: start; padding: .8rem; }
-    .home-resources.with-guides .guide-card.with-art {
-      grid-template-columns: clamp(5.5rem, 8.5vw, 8.5rem) minmax(0, 1fr);
-      align-items: center;
-    }
   }
   @container (min-width: 24rem) {
     .guide-card.with-art { grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); }
